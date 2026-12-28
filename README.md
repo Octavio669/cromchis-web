@@ -10,7 +10,7 @@ y envía el pedido completo por WhatsApp (+58 412-3418039).
 Todo está en **`index.html`**, al inicio del `<script>`, en el bloque **DATOS EDITABLES**:
 
 - `WHATSAPP_NUMBER`: número que recibe los pedidos (solo dígitos, con código de país).
-- `FLAVORS`: sabores del carrusel (nombre, etiquetas, descripción).
+- `FLAVORS`: sabores del carrusel y de las cajas (nombre, foto en `assets/img/`, etiquetas, descripción). Las fotos son PNG sin fondo.
 - `BOXES`: cajas de 4, 6 y 12. Escribe el precio como número (`12.5`) o deja `"Consultar"`.
 - `PRODUCTS`: catálogo navideño (nombre, descripción, precio, foto, sabores, `available`).
 
