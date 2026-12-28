@@ -4,65 +4,530 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Cromchis · Tu sitio dulce y crujiente · Valencia</title>
-  <meta name="claude:search" content="Tienda online mobile-first de Cromchis, galletas y brownies en Valencia. Video hero oscuro de un brookie, catálogo navideño filtrable con fotos y precios, carrito lateral que envía el pedido por WhatsApp. Paleta morado carbón, lila y verde lima; horarios, mapa y contacto." />
-  <meta name="description" content="Cromchis: cookies, brownies y cajas de regalo horneadas al momento en Valencia, Venezuela. Pickup y delivery. Pide por WhatsApp." />
-  <meta name="theme-color" content="#1C1B22" />
+  <meta name="claude:search" content="Tienda online boutique de Cromchis, galletas rellenas y brownies en Valencia. Hero rosado pastel con video del brookie en círculo y personaje animado, carrusel giratorio de sabores, cajas de 4, 6 y 12, catálogo navideño y carrito que envía el pedido por WhatsApp. Paleta rosado, crema y marrón chocolate." />
+  <meta name="description" content="Cromchis: galletas rellenas, brownies y cajas de regalo horneadas al momento en Valencia, Venezuela. Arma tu caja y pide por WhatsApp. Pickup y delivery." />
+  <meta name="theme-color" content="#F7DCE8" />
   <meta property="og:title" content="Cromchis · Tu sitio dulce y crujiente" />
-  <meta property="og:description" content="Si cruje, es Cromchis. Cookies y brownies horneados al momento en Valencia." />
-  <meta property="og:image" content="https://octavio669.github.io/cromchis-web/assets/img/logo-512.png" />
+  <meta property="og:description" content="Si cruje, es Cromchis. Galletas y brownies horneados al momento en Valencia." />
+  <meta property="og:image" content="https://octavio669.github.io/cromchis-web/assets/img/logo-choco-512.png" />
   <meta property="og:url" content="https://octavio669.github.io/cromchis-web/" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/img/favicon.png" />
+  <link rel="icon" type="image/png" href="assets/img/favicon-choco.png" />
+  <link rel="apple-touch-icon" href="assets/img/favicon-choco.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,600..900,0..100;1,9..144,600..900,0..100&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add("js");</script>
+  <style>
+    /* =========================================================
+       CROMCHIS · boutique (mobile-first)
+       ========================================================= */
+    :root {
+      --pink: #F7DCE8;
+      --pink-deep: #EFC4D7;
+      --cream: #FFF8F3;
+      --sand: #F6EAE1;
+      --choco: #4A251B;
+      --cocoa: #6E3E30;
+      --caramel: #C88B5D;
+      --line: rgba(110, 62, 48, .16);
+      --muted: #7C5A4E;
+      --wa: #25D366;
+      --r: 26px;
+      --r-sm: 16px;
+      --shadow: 0 18px 40px -22px rgba(74, 37, 27, .45);
+      --ease: cubic-bezier(.65, .05, .15, 1);
+      --font-head: "Fraunces", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+      --nav-h: 112px;
+      --safe-t: env(safe-area-inset-top, 0px);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+    }
+    @media (min-width: 900px) { :root { --nav-h: 76px; } }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--safe-t) + 8px); -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: var(--font-body); color: var(--choco); background: var(--cream); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    body.lock { overflow: hidden; }
+    img, video, svg { display: block; max-width: 100%; }
+    img { height: auto; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    h1, h2, h3 { font-family: var(--font-head); font-variation-settings: "SOFT" 100; line-height: 1.02; margin: 0; letter-spacing: -.02em; font-weight: 800; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--caramel); outline-offset: 3px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--choco); color: var(--cream); padding: 10px 16px; border-radius: 999px; }
+    .skip:focus { left: 8px; }
+
+    /* reveal on scroll */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s var(--ease); }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 54px; padding: 0 26px; border-radius: 999px; border: 2px solid transparent;
+      font-weight: 800; font-size: 1rem; text-decoration: none; letter-spacing: -.005em;
+      transition: transform .2s var(--ease), background-color .25s ease, color .25s ease, box-shadow .25s ease;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn--choco { background: var(--choco); color: var(--cream); box-shadow: 0 12px 26px -14px rgba(74, 37, 27, .8); }
+    .btn--choco:hover { background: var(--cocoa); }
+    .btn--line { border-color: var(--choco); color: var(--choco); background: transparent; }
+    .btn--line:hover { background: var(--choco); color: var(--cream); }
+    .btn--cream { background: var(--cream); color: var(--choco); }
+    .btn--block { width: 100%; }
+
+    /* ---------- navbar ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      padding: calc(10px + var(--safe-t)) 16px 10px;
+      background: rgba(255, 248, 243, .88);
+      backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand cart" "links links"; row-gap: 10px; align-items: center;
+    }
+    .nav__brand { grid-area: brand; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav__brand img { width: 42px; height: 42px; flex: none; }
+    .nav__brand span { font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-weight: 900; font-size: 1.45rem; letter-spacing: -.02em; }
+    .nav__links { grid-area: links; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; }
+    .nav__links::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: none; text-decoration: none; font-weight: 700; font-size: .88rem; padding: 9px 16px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(74, 37, 27, .06);
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .pill:hover { border-color: var(--caramel); }
+    .pill.is-active { background: var(--choco); color: var(--cream); border-color: var(--choco); }
+    .cart-btn {
+      grid-area: cart; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px 0 14px;
+      border: 0; border-radius: 999px; background: var(--choco); color: var(--cream); font-weight: 800; font-size: .92rem;
+    }
+    .cart-btn svg { width: 22px; height: 22px; }
+    .cart-btn__count { min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--pink); color: var(--choco); display: grid; place-items: center; font-size: .78rem; }
+    .pop { animation: pop .55s cubic-bezier(.3, 1.8, .5, 1); }
+    @keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(1.22) rotate(-4deg); } 65% { transform: scale(.94) rotate(2deg); } 100% { transform: scale(1); } }
+    @media (min-width: 900px) {
+      .nav { grid-template-columns: auto 1fr auto; grid-template-areas: "brand links cart"; padding: 12px 4vw; }
+      .nav__links { justify-content: center; margin: 0; padding: 2px; }
+    }
+
+    /* ---------- hero ---------- */
+    .hero { background: var(--pink); position: relative; overflow: hidden; padding: 18px 16px 96px; }
+    .hero::before { content: ""; position: absolute; width: 620px; height: 620px; right: -220px; top: -160px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 248, 243, .75), transparent); }
+    .hero__inner { position: relative; max-width: 1200px; margin: 0 auto; display: grid; gap: 22px; align-items: center; }
+    .hero__art { position: relative; width: min(62vw, 440px); aspect-ratio: 1; margin: 0 auto 4px; }
+    .hero__plate {
+      position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #17141a;
+      box-shadow: 0 0 0 10px var(--cream), 0 0 0 11px var(--line), 0 40px 70px -30px rgba(74, 37, 27, .6);
+    }
+    .hero__plate video, .hero__plate img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; transform: scale(1.18); }
+    .hero__char {
+      position: absolute; width: 58%; left: -24%; bottom: -14%;
+      filter: drop-shadow(0 16px 18px rgba(74, 37, 27, .28));
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
+    .hero__badge {
+      position: absolute; right: -2%; top: 6%; width: 96px; height: 96px; border-radius: 50%;
+      background: var(--choco); color: var(--cream); display: grid; place-items: center; text-align: center;
+      font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-weight: 800; font-size: .84rem; line-height: 1.05; padding: 10px;
+      transform: rotate(10deg); box-shadow: var(--shadow);
+    }
+    .hero__status {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 7px 14px; border-radius: 999px;
+      background: var(--cream); border: 1px solid var(--line); font-size: .82rem; font-weight: 700; color: var(--cocoa);
+    }
+    .hero__status .dot { width: 8px; height: 8px; border-radius: 50%; background: #d2574b; }
+    .hero__status.is-open .dot { background: #4f9a57; box-shadow: 0 0 0 4px rgba(79, 154, 87, .18); }
+    .hero h1 { font-size: clamp(2.6rem, 11.5vw, 5.4rem); font-weight: 900; }
+    .hero h1 em { font-style: italic; font-weight: 700; color: var(--cocoa); }
+    .hero__sub { font-size: 1.04rem; color: var(--cocoa); max-width: 36ch; margin: 12px 0 20px; }
+    .hero__ctas { display: grid; gap: 12px; }
+    .hero__wa { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 700; color: var(--cocoa); text-decoration: none; border-bottom: 1.5px solid var(--caramel); padding-bottom: 2px; }
+    .hero__wa svg { width: 18px; height: 18px; }
+    @media (min-width: 520px) { .hero__ctas { grid-template-columns: auto auto; justify-content: start; } }
+    @media (min-width: 900px) {
+      .hero { padding: 56px 4vw 120px; }
+      .hero__inner { grid-template-columns: 1.05fr 1fr; gap: 48px; }
+      .hero__text { order: -1; }
+      .hero__art { width: min(40vw, 500px); }
+      .hero__char { width: 56%; left: -26%; bottom: -12%; }
+      .hero__badge { width: 118px; height: 118px; font-size: 1rem; }
+    }
+
+    /* ---------- trust ---------- */
+    .trust { position: relative; padding: 0 16px; margin-top: -58px; z-index: 2; }
+    .trust__bar {
+      list-style: none; margin: 0 auto; padding: 6px 20px; max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1fr);
+      border-radius: 28px; background: var(--cream); border: 1px solid var(--line); box-shadow: var(--shadow);
+    }
+    .trust__item { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 2px; }
+    .trust__item + .trust__item { border-top: 1px solid var(--line); }
+    .trust__ico { width: 46px; height: 46px; padding: 11px; flex: none; border-radius: 50%; background: var(--pink); fill: none; stroke: var(--cocoa); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .trust strong { display: block; font-weight: 800; font-size: 1rem; }
+    .trust small { display: block; color: var(--muted); font-size: .86rem; font-weight: 500; }
+    @media (min-width: 760px) {
+      .trust__bar { grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 999px; padding: 8px 12px; }
+      .trust__item { justify-content: center; padding: 18px 20px; }
+      .trust__item + .trust__item { border-top: 0; }
+      .trust__item + .trust__item::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 1px; height: 38px; background: linear-gradient(180deg, transparent, rgba(200, 139, 93, .55), transparent); }
+    }
+
+    /* ---------- section heads ---------- */
+    section { position: relative; }
+    .head { text-align: center; max-width: 620px; margin: 0 auto 30px; }
+    .eyebrow { display: inline-block; margin: 0 0 12px; padding: 6px 14px; border-radius: 999px; background: var(--pink); color: var(--cocoa); font-weight: 800; font-size: .8rem; }
+    .head h2 { font-size: clamp(2.3rem, 9vw, 3.6rem); font-weight: 900; }
+    .head p { color: var(--muted); margin: 12px auto 0; max-width: 46ch; }
+
+    /* ---------- flavors showcase ---------- */
+    .flavors { background: var(--cream); padding: 64px 16px 72px; overflow: hidden; }
+    .show { max-width: 1100px; margin: 0 auto; display: grid; gap: 18px; }
+    .stage {
+      position: relative; height: clamp(300px, 86vw, 440px); touch-action: pan-y; user-select: none; -webkit-user-select: none;
+      overflow: hidden; border-radius: 32px;
+    }
+    .stage::before { /* plate */
+      content: ""; position: absolute; left: 50%; top: 50%; width: 82%; max-width: 400px; aspect-ratio: 1; transform: translate(-50%, -50%);
+      border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff 0 30%, var(--pink) 70%); box-shadow: inset 0 -10px 30px rgba(200, 139, 93, .18);
+    }
+    .slide {
+      position: absolute; left: 50%; top: 50%; width: min(72vw, 340px); aspect-ratio: 1;
+      --x: 0%; --r: 0deg; --s: 1;
+      transform: translate(-50%, -50%) translateX(var(--x)) rotate(var(--r)) scale(var(--s));
+      transition: transform .9s var(--ease), opacity .6s ease, filter .6s ease;
+      filter: drop-shadow(0 26px 22px rgba(74, 37, 27, .32));
+      cursor: grab;
+    }
+    .slide svg { width: 100%; height: 100%; }
+    .slide.is-active { z-index: 3; }
+    .slide.is-next { --x: 74%; --r: 38deg; --s: .52; opacity: .95; z-index: 2; cursor: pointer; filter: drop-shadow(0 14px 12px rgba(74, 37, 27, .25)) saturate(.95); }
+    .slide.is-prev { --x: -125%; --r: -150deg; --s: .45; opacity: 0; z-index: 1; }
+    .slide.is-hidden { --x: 150%; --r: 160deg; --s: .35; opacity: 0; z-index: 0; }
+    .counter { position: absolute; right: 4px; top: 0; z-index: 4; font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-weight: 700; font-size: 1.05rem; color: var(--cocoa); letter-spacing: .02em; }
+    .counter b { color: var(--choco); font-size: 1.5rem; }
+    .arrows { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; justify-content: space-between; pointer-events: none; }
+    .arrow {
+      pointer-events: auto; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center;
+      box-shadow: 0 8px 18px -10px rgba(74, 37, 27, .5); transition: background-color .2s ease, transform .2s var(--ease);
+    }
+    .arrow:hover { background: var(--choco); color: var(--cream); }
+    .arrow:active { transform: scale(.92); }
+    .arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .dots { display: flex; justify-content: center; gap: 8px; }
+    .dots button { width: 10px; height: 10px; padding: 0; border-radius: 999px; border: 0; background: var(--pink-deep); transition: width .4s var(--ease), background-color .3s ease; }
+    .dots button[aria-current="true"] { width: 30px; background: var(--choco); }
+    .info { text-align: center; max-width: 520px; margin: 0 auto; }
+    .info.swap > * { animation: rise .7s var(--ease) both; }
+    .info.swap > *:nth-child(2) { animation-delay: .06s; }
+    .info.swap > *:nth-child(3) { animation-delay: .12s; }
+    .info.swap > *:nth-child(4) { animation-delay: .18s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+    .info h3 { font-size: clamp(2rem, 8vw, 2.8rem); font-weight: 900; }
+    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0; padding: 0; list-style: none; }
+    .tags li { padding: 6px 13px; border-radius: 999px; border: 1.5px solid var(--caramel); color: var(--cocoa); font-weight: 700; font-size: .84rem; background: #fff; }
+    .info p { margin: 0 0 18px; color: var(--muted); }
+    .boxline { margin: 14px 0 0; font-size: .9rem; color: var(--cocoa); font-weight: 600; }
+    .boxline a { color: var(--choco); font-weight: 800; }
+    @media (min-width: 900px) {
+      .show { grid-template-columns: 1.15fr 1fr; align-items: center; gap: 40px; }
+      .slide { width: min(30vw, 330px); }
+      .slide.is-next { --x: 82%; }
+      .info { text-align: left; }
+      .tags { justify-content: flex-start; }
+      .dots { justify-content: flex-start; }
+      .show > .dots { grid-column: 2; }
+    }
+
+    /* ---------- boxes ---------- */
+    .boxes { background: var(--pink); padding: 68px 0 72px; }
+    .boxes .head { padding: 0 16px; }
+    .box-row {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(78%, 1fr); gap: 14px; overflow-x: auto; padding: 8px 16px 18px;
+      scroll-snap-type: x mandatory; scroll-padding: 16px; scrollbar-width: none;
+    }
+    .box-row::-webkit-scrollbar { display: none; }
+    .box {
+      scroll-snap-align: start; position: relative; overflow: hidden; background: var(--cream); border-radius: var(--r); padding: 18px 20px 20px;
+      border: 2px solid transparent; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0;
+      transition: border-color .3s ease, transform .3s var(--ease);
+    }
+    .box.is-chosen { border-color: var(--choco); }
+    .box__art { position: relative; height: 220px; display: grid; place-items: center; }
+    .box__num {
+      position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-head); font-variation-settings: "SOFT" 100;
+      font-weight: 900; font-size: 15rem; line-height: .8; letter-spacing: -.07em; color: var(--n); user-select: none; transform: translate(-14%, -6%);
+    }
+    .box__stack { position: relative; width: 190px; height: 150px; transform: translate(22%, 22%) scale(.86); }
+    .box__stack svg { position: absolute; width: 112px; filter: drop-shadow(0 12px 10px rgba(74, 37, 27, .3)); transition: transform .6s var(--ease); }
+    .box__stack svg:nth-child(1) { left: 0; top: 30px; transform: rotate(-12deg); }
+    .box__stack svg:nth-child(2) { left: 78px; top: 34px; transform: rotate(16deg); }
+    .box__stack svg:nth-child(3) { left: 38px; top: 0; transform: rotate(4deg); }
+    .box:hover .box__stack svg:nth-child(1) { transform: rotate(-24deg) translateX(-6px); }
+    .box:hover .box__stack svg:nth-child(2) { transform: rotate(28deg) translateX(6px); }
+    .box h3 { font-size: 1.55rem; margin-top: 6px; }
+    .box p { margin: 6px 0 14px; color: var(--muted); font-size: .94rem; }
+    .box__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price { font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-weight: 800; font-size: 1.35rem; }
+    .price--ask { font-family: var(--font-body); font-size: .95rem; font-weight: 800; color: var(--cocoa); background: var(--sand); padding: 6px 12px; border-radius: 999px; }
+    .box .btn { min-height: 48px; padding: 0 18px; font-size: .92rem; }
+    .box.is-chosen .btn { background: var(--cocoa); }
+    .box__check { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; background: var(--choco); color: var(--cream); display: grid; place-items: center; transform: scale(0); transition: transform .4s cubic-bezier(.3, 1.8, .5, 1); }
+    .box.is-chosen .box__check { transform: scale(1); }
+    .box__check svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .boxes__note { text-align: center; margin: 4px 16px 0; color: var(--cocoa); font-size: .9rem; }
+    @media (min-width: 900px) {
+      .box-row { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; max-width: 1140px; margin: 0 auto; padding: 8px 4vw 18px; gap: 22px; }
+      .box:hover { transform: translateY(-6px); }
+    }
+
+    /* ---------- catalog ---------- */
+    .menu { background: var(--sand); padding: 68px 16px 72px; }
+    .filters {
+      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 12px; padding: 6px 16px 14px;
+      position: sticky; top: calc(var(--nav-h) + var(--safe-t)); z-index: 5; background: linear-gradient(var(--sand) 78%, rgba(246, 234, 225, 0));
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip { flex: none; border: 1px solid var(--line); background: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: .9rem; transition: all .2s ease; }
+    .chip[aria-selected="true"] { background: var(--choco); color: var(--cream); border-color: var(--choco); }
+    @media (min-width: 760px) { .filters { justify-content: center; } }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 1180px; margin: 0 auto; }
+    @media (min-width: 760px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+    @media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .card { background: var(--cream); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; border: 2px solid transparent; box-shadow: 0 14px 30px -24px rgba(74, 37, 27, .6); transition: border-color .3s ease, transform .3s var(--ease); }
+    .card.in-cart { border-color: var(--caramel); }
+    .card__media { position: relative; aspect-ratio: 4 / 5; background: var(--pink); overflow: hidden; }
+    .card__media > img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+    .card:hover .card__media > img { transform: scale(1.05); }
+    .card__tag { position: absolute; top: 10px; left: 10px; background: var(--cream); color: var(--choco); font-size: .72rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; }
+    .card__qty { position: absolute; top: 10px; right: 10px; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px; background: var(--choco); color: var(--cream); font-weight: 800; font-size: .82rem; display: grid; place-items: center; }
+    .card__body { padding: 12px 12px 14px; display: flex; flex-direction: column; flex: 1; }
+    .card h3 { font-size: 1.12rem; font-weight: 800; }
+    .card p { margin: 6px 0 12px; color: var(--muted); font-size: .82rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card__foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+    .add { width: 100%; min-height: 44px; border-radius: 999px; border: 0; background: var(--choco); color: var(--cream); font-weight: 800; font-size: .92rem; transition: background-color .2s ease, transform .15s ease; }
+    .add:hover { background: var(--cocoa); }
+    .add:active { transform: scale(.96); }
+    .add:disabled { background: #e9ddd5; color: #a08a80; cursor: not-allowed; }
+    .flavor select {
+      width: 100%; min-height: 42px; padding: 0 30px 0 12px; border-radius: 12px; border: 1px solid var(--line); background-color: #fff;
+      font: inherit; font-size: 16px; font-weight: 600; color: var(--choco); -webkit-appearance: none; appearance: none; text-overflow: ellipsis;
+      background-image: linear-gradient(45deg, transparent 50%, var(--cocoa) 50%), linear-gradient(135deg, var(--cocoa) 50%, transparent 50%);
+      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat;
+    }
+    .stepper { display: inline-flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 4px; border-radius: 999px; background: var(--choco); color: var(--cream); }
+    .stepper button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 248, 243, .14); color: var(--cream); font-size: 1.2rem; font-weight: 700; line-height: 1; }
+    .stepper span { font-weight: 800; min-width: 26px; text-align: center; }
+    .stepper--sm { width: auto; min-height: 36px; margin-top: 6px; }
+    .stepper--sm button { width: 30px; height: 30px; font-size: 1rem; }
+    @media (min-width: 760px) {
+      .card__body { padding: 16px 18px 18px; }
+      .card h3 { font-size: 1.25rem; }
+      .card p { font-size: .9rem; }
+    }
+    .wholesale { max-width: 1180px; margin: 24px auto 0; padding: 18px 20px; border-radius: var(--r); background: var(--choco); color: var(--cream); display: flex; gap: 14px; align-items: flex-start; }
+    .wholesale svg { width: 28px; height: 28px; flex: none; fill: none; stroke: var(--pink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .wholesale p { margin: 0; font-size: .92rem; color: rgba(255, 248, 243, .82); }
+    .wholesale strong { display: block; color: var(--pink); font-size: 1.02rem; margin-bottom: 2px; }
+
+    /* ---------- statement ---------- */
+    .statement { background: var(--pink); padding-bottom: 72px; overflow: hidden; }
+    .marquee { background: var(--choco); color: var(--cream); padding: 14px 0; transform: rotate(-2deg) scale(1.05); margin: 0 0 48px; }
+    .marquee__track { display: flex; gap: 24px; width: max-content; animation: marquee 24s linear infinite; font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-weight: 800; font-style: italic; font-size: 1.5rem; white-space: nowrap; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .statement__inner { display: grid; gap: 30px; padding: 0 20px; max-width: 1100px; margin: 0 auto; align-items: center; }
+    .statement__pic { position: relative; }
+    .statement__pic img.photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 32px; box-shadow: 0 0 0 8px var(--cream), var(--shadow); }
+    .statement__pic .sticker { position: absolute; width: 62%; right: -4%; bottom: -10%; transform: rotate(-6deg); filter: drop-shadow(0 10px 12px rgba(74, 37, 27, .25)); }
+    .statement h2 { font-size: clamp(2.8rem, 12vw, 4.6rem); font-weight: 900; }
+    .statement h2 em { font-style: italic; color: var(--cocoa); }
+    .statement p { color: var(--cocoa); font-size: 1.05rem; margin: 16px 0 26px; max-width: 42ch; }
+    @media (min-width: 860px) { .statement__inner { grid-template-columns: 1.05fr 1fr; gap: 64px; } }
+
+    /* ---------- info ---------- */
+    .info-sec { background: var(--cream); padding: 68px 16px; }
+    .info__grid { display: grid; gap: 14px; max-width: 1180px; margin: 0 auto; }
+    @media (min-width: 900px) { .info__grid { grid-template-columns: 1fr 1.2fr 1fr; gap: 20px; } }
+    .panel { background: var(--sand); border-radius: var(--r); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .panel h3 { font-size: 1.55rem; }
+    .hours { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .hours li { display: flex; flex-direction: column; padding: 12px 14px; border-radius: var(--r-sm); background: var(--cream); }
+    .hours li span { font-size: .78rem; font-weight: 800; color: var(--cocoa); }
+    .hours li b { font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-size: 1.2rem; font-weight: 800; }
+    .hours li.is-today { background: var(--choco); color: var(--cream); }
+    .hours li.is-today span { color: var(--pink); }
+    .hours li.is-today span::after { content: " · Hoy"; }
+    .hours__now { margin: 0; font-size: .9rem; font-weight: 600; color: var(--cocoa); }
+    .place { margin: 0; line-height: 1.6; }
+    .map { border-radius: var(--r-sm); overflow: hidden; aspect-ratio: 16 / 10; background: var(--pink); }
+    .map iframe { width: 100%; height: 100%; border: 0; }
+    .contact-row { display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 12px; border-radius: var(--r-sm); background: var(--cream); transition: transform .2s var(--ease); }
+    .contact-row:hover { transform: translateX(3px); }
+    .contact-row small { display: block; font-size: .75rem; color: var(--muted); font-weight: 600; }
+    .contact-row strong { font-size: 1.04rem; }
+    .contact-row__ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--pink); color: var(--cocoa); flex: none; }
+    .contact-row__ico svg { width: 22px; height: 22px; }
+    .contact-row__ico--wa { background: var(--wa); color: #fff; }
+    .contact-note { margin: 0; font-size: .9rem; color: var(--cocoa); }
+
+    /* ---------- footer ---------- */
+    .footer { background: var(--choco); color: rgba(255, 248, 243, .8); padding: 48px 20px calc(110px + var(--safe-b)); display: grid; gap: 24px; }
+    .footer__brand { display: flex; align-items: center; gap: 16px; }
+    .footer__brand img { width: 120px; flex: none; }
+    .footer__brand strong { font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-weight: 900; font-size: 1.7rem; color: var(--cream); }
+    .footer__brand p { margin: 2px 0 0; }
+    .footer__links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .footer__links a { text-decoration: none; padding: 10px 15px; border-radius: 999px; border: 1px solid rgba(255, 248, 243, .2); font-weight: 600; font-size: .9rem; }
+    .footer__links a:hover { background: var(--cream); color: var(--choco); }
+    .footer__legal { margin: 0; font-size: .8rem; color: rgba(255, 248, 243, .5); border-top: 1px solid rgba(255, 248, 243, .12); padding-top: 18px; }
+    @media (min-width: 900px) { .footer { grid-template-columns: 1fr auto; align-items: center; padding: 56px 4vw 48px; } .footer__legal { grid-column: 1 / -1; } }
+
+    /* ---------- floating order button ---------- */
+    .fab {
+      position: fixed; left: 16px; right: 16px; bottom: calc(14px + var(--safe-b)); z-index: 30; display: flex; align-items: center; gap: 10px;
+      min-height: 58px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--choco); color: var(--cream); font-weight: 800; font-size: 1rem;
+      box-shadow: 0 16px 34px -12px rgba(74, 37, 27, .7);
+    }
+    .fab b { background: var(--pink); color: var(--choco); border-radius: 999px; min-width: 26px; height: 26px; display: grid; place-items: center; font-size: .8rem; padding: 0 7px; }
+    .fab strong { margin-left: auto; font-size: .95rem; }
+    @media (min-width: 900px) { .fab { left: auto; right: 24px; bottom: 24px; width: 340px; } }
+
+    /* ---------- drawer ---------- */
+    .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(74, 37, 27, .35); opacity: 0; transition: opacity .3s ease; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+    .overlay.is-on { opacity: 1; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 60; width: min(460px, 100%); background: var(--cream); display: flex; flex-direction: column;
+      transform: translateX(100%); visibility: hidden; transition: transform .45s var(--ease), visibility 0s linear .45s; box-shadow: -24px 0 60px -30px rgba(74, 37, 27, .6); outline: none;
+    }
+    .drawer.is-open { transform: none; visibility: visible; transition: transform .45s var(--ease); }
+    .drawer__head { display: flex; align-items: center; justify-content: space-between; padding: calc(16px + var(--safe-t)) 20px 16px; background: var(--pink); }
+    .drawer__head h2 { font-size: 1.7rem; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--cream); display: grid; place-items: center; }
+    .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+    .drawer__body { flex: 1; overflow-y: auto; padding: 16px 20px; overscroll-behavior: contain; }
+    .drawer__foot { padding: 16px 20px calc(16px + var(--safe-b)); background: #fff; border-top: 1px solid var(--line); }
+    .cart-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .line { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; background: #fff; border-radius: var(--r-sm); padding: 10px; }
+    .line__img { width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--pink); }
+    .line__img img { width: 100%; height: 100%; object-fit: cover; }
+    .line__info strong { display: block; font-size: .98rem; line-height: 1.2; }
+    .line__info small { color: var(--muted); font-size: .8rem; }
+    .line__flavor { display: block; font-style: normal; font-size: .78rem; font-weight: 700; color: var(--cocoa); }
+    .line__end { text-align: right; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+    .line__end b { font-size: 1rem; }
+    .link { background: none; border: 0; padding: 0; color: var(--cocoa); font-size: .8rem; font-weight: 600; text-decoration: underline; }
+    /* box block inside the cart */
+    .mybox { background: #fff; border-radius: var(--r-sm); padding: 14px; margin-bottom: 10px; border: 1.5px solid var(--caramel); }
+    .mybox__top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .mybox__top strong { font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-size: 1.2rem; font-weight: 800; }
+    .meter { height: 8px; border-radius: 999px; background: var(--sand); overflow: hidden; margin: 10px 0 6px; }
+    .meter i { display: block; height: 100%; background: var(--choco); border-radius: inherit; transition: width .5s var(--ease); }
+    .mybox__hint { margin: 0 0 8px; font-size: .82rem; color: var(--cocoa); font-weight: 600; }
+    .mybox ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .mybox li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .9rem; font-weight: 600; }
+    .mybox li .stepper { margin: 0; }
+    .sizes { display: flex; gap: 6px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+    .sizes span { font-size: .8rem; color: var(--muted); font-weight: 600; margin-right: 2px; }
+    .sizes button { min-width: 44px; min-height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--cream); font-weight: 800; font-size: .85rem; }
+    .sizes button[aria-pressed="true"] { background: var(--choco); color: var(--cream); border-color: var(--choco); }
+    .sizes button:disabled { opacity: .35; cursor: not-allowed; }
+    .cart-empty { text-align: center; padding: 30px 10px; display: grid; justify-items: center; gap: 14px; }
+    .cart-empty img { width: 180px; }
+    .cart-empty p { margin: 0; color: var(--muted); }
+    .cart-empty strong { color: var(--choco); font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-size: 1.3rem; }
+    .checkout { margin-top: 20px; display: grid; gap: 14px; }
+    .mode { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mode legend { font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-weight: 800; font-size: 1.15rem; margin-bottom: 8px; }
+    .mode label { position: relative; }
+    .mode input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+    .mode span { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: var(--r-sm); background: #fff; border: 1.5px solid var(--line); font-weight: 800; transition: all .2s ease; }
+    .mode input:checked + span { background: var(--choco); color: var(--cream); border-color: var(--choco); }
+    .mode input:focus-visible + span { outline: 3px solid var(--caramel); outline-offset: 2px; }
+    .field { display: grid; gap: 6px; }
+    .field span { font-weight: 700; font-size: .88rem; }
+    .field input, .field textarea { font: inherit; font-size: 16px; width: 100%; padding: 13px 14px; border-radius: var(--r-sm); border: 1.5px solid var(--line); background: #fff; color: var(--choco); resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--caramel); box-shadow: 0 0 0 4px rgba(200, 139, 93, .2); }
+    .form-error { margin: 0; color: #b23a2e; font-weight: 700; font-size: .9rem; min-height: 1em; }
+    .totals { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .totals span { font-weight: 700; color: var(--muted); }
+    .totals strong { font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-size: 1.6rem; font-weight: 800; text-align: right; }
+    .totals strong small { display: block; font-family: var(--font-body); font-size: .78rem; font-weight: 700; color: var(--cocoa); }
+    .totals__hint { margin: 2px 0 10px; font-size: .8rem; color: var(--muted); }
+
+    /* ---------- toast + flying cookie ---------- */
+    .toast { position: fixed; left: 50%; top: calc(var(--nav-h) + var(--safe-t) + 10px); z-index: 70; transform: translate(-50%, -16px); opacity: 0; pointer-events: none; max-width: calc(100% - 32px); background: var(--choco); color: var(--cream); padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: .9rem; box-shadow: var(--shadow); transition: all .35s var(--ease); text-align: center; }
+    .toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+    .flyer { position: fixed; z-index: 80; pointer-events: none; will-change: transform; filter: drop-shadow(0 18px 16px rgba(74, 37, 27, .35)); }
+    .flyer svg, .flyer img { width: 100%; height: 100%; object-fit: cover; }
+    .flyer img { border-radius: 18px; }
+
+    .boxes .eyebrow { background: var(--cream); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#menu">Saltar al menú</a>
 
-  <!-- ============ NAVBAR ============ -->
+  <!-- ================= NAVBAR ================= -->
   <header class="nav" id="nav">
     <a href="#top" class="nav__brand" aria-label="Cromchis, inicio">
-      <img src="assets/img/logo.png" alt="" width="40" height="40" />
+      <img src="assets/img/logo-choco.png" alt="" width="42" height="42" />
       <span>Cromchis</span>
     </a>
-    <nav class="nav__links" aria-label="Principal">
-      <a href="#menu">Menú</a>
-      <a href="#horarios">Horarios</a>
-      <a href="#ubicacion">Ubicación</a>
+    <nav class="nav__links" aria-label="Secciones">
+      <a class="pill" href="#sabores">Sabores</a>
+      <a class="pill" href="#cajas">Cajas</a>
+      <a class="pill" href="#menu">Menú navideño</a>
+      <a class="pill" href="#horarios">Horarios</a>
+      <a class="pill" href="#ubicacion">Ubicación</a>
     </nav>
-    <button class="cart-btn" id="cartOpen" aria-label="Abrir carrito">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+    <button class="cart-btn" id="cartOpen" type="button" aria-label="Abrir tu pedido">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z"/><path d="M3 8.5V16l9 4.5 9-4.5V8.5"/><path d="M12 13v7.5"/></svg>
+      <span>Tu pedido</span>
       <span class="cart-btn__count" id="cartCount" aria-live="polite">0</span>
     </button>
   </header>
 
   <main id="top">
-    <!-- ============ HERO ============ -->
+    <!-- ================= HERO ================= -->
     <section class="hero">
-      <div class="hero__media" aria-hidden="true">
-        <video class="hero__video" autoplay loop muted playsinline preload="auto" poster="assets/img/hero-poster.jpg">
-          <source src="assets/video/scene-03.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="hero__content">
-        <p class="hero__status" id="openStatus"><span class="dot"></span><span>Valencia · Puente los Samanes</span></p>
-        <h1>Tu sitio dulce<br /><em>y crujiente</em></h1>
-        <p class="hero__sub">Cromchis y brownies horneados al momento: suaves por dentro, crujientes por fuera.</p>
-        <div class="hero__ctas">
-          <a href="#menu" class="btn btn--lime">Ver Menú</a>
-          <a href="https://wa.me/584123418039?text=Hola%20Cromchis%20%F0%9F%8D%AA%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="btn btn--ghost">
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
-            Pedir por WhatsApp
+      <div class="hero__inner">
+        <div class="hero__art reveal">
+          <div class="hero__plate">
+            <video autoplay loop muted playsinline preload="auto" poster="assets/img/hero-poster.jpg" aria-label="Brookie de Cromchis partido a la mitad con chocolate derretido">
+              <source src="assets/video/scene-03.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <img class="hero__char" src="personaje-1.png" alt="Personaje de Cromchis" width="640" height="524" />
+          <div class="hero__badge" aria-hidden="true">Horneado al momento</div>
+        </div>
+        <div class="hero__text reveal">
+          <p class="hero__status" id="openStatus"><span class="dot"></span><span>Valencia · Puente los Samanes</span></p>
+          <h1>Tu sitio dulce <em>y crujiente</em></h1>
+          <p class="hero__sub">Cromchis rellenas y brownies horneados al momento: suaves por dentro, crujientes por fuera.</p>
+          <div class="hero__ctas">
+            <a href="#cajas" class="btn btn--choco">
+              Arma tu caja
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#menu" class="btn btn--line">Ver menú navideño</a>
+          </div>
+          <a class="hero__wa" href="https://wa.me/584123418039?text=Hola%20Cromchis%20%F0%9F%8D%AA%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+            o escríbenos por WhatsApp
           </a>
         </div>
       </div>
-      <a href="#menu" class="hero__scroll" aria-label="Bajar al menú"><span></span></a>
     </section>
 
-    <!-- ============ TRUST BAR ============ -->
+    <!-- ================= TRUST ================= -->
     <section class="trust" aria-label="Por qué Cromchis">
       <ul class="trust__bar">
         <li class="trust__item">
@@ -80,47 +545,93 @@
       </ul>
     </section>
 
-    <!-- ============ MENU ============ -->
+    <!-- ================= FLAVORS SHOWCASE ================= -->
+    <section class="flavors" id="sabores" aria-roledescription="carrusel" aria-label="Sabores de Cromchis">
+      <header class="head reveal">
+        <p class="eyebrow">Nuestras Cromchis</p>
+        <h2>Elige tus sabores</h2>
+        <p>Galletas grandes de 110 g, todas rellenas. Desliza, elige y agrégalas a tu caja.</p>
+      </header>
+      <div class="show">
+        <div class="stage" id="stage">
+          <p class="counter" aria-live="polite"><b id="cIdx">01</b> / <span id="cTot">04</span></p>
+          <div id="slides"></div>
+          <div class="arrows">
+            <button class="arrow" type="button" id="prevBtn" aria-label="Sabor anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="arrow" type="button" id="nextBtn" aria-label="Siguiente sabor"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="info" id="info">
+          <h3 id="fName"></h3>
+          <ul class="tags" id="fTags"></ul>
+          <p id="fDesc"></p>
+          <div>
+            <button class="btn btn--choco" type="button" id="addFlavor">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z"/><path d="M3 8.5V16l9 4.5 9-4.5V8.5"/><path d="M12 13v7.5"/></svg>
+              Agregar a mi caja
+            </button>
+            <p class="boxline" id="boxLine"></p>
+          </div>
+        </div>
+        <div class="dots" id="dots" role="tablist" aria-label="Elegir sabor"></div>
+      </div>
+    </section>
+
+    <!-- ================= BOXES ================= -->
+    <section class="boxes" id="cajas">
+      <header class="head reveal">
+        <p class="eyebrow">Arma tu caja</p>
+        <h2>Elige tu caja</h2>
+        <p>Escoge el tamaño y luego llénala con tus sabores favoritos. Puedes mezclar todos los que quieras.</p>
+      </header>
+      <div class="box-row" id="boxRow"></div>
+      <p class="boxes__note">Precios de las cajas: te los confirmamos por WhatsApp al recibir tu pedido.</p>
+    </section>
+
+    <!-- ================= CATALOG ================= -->
     <section class="menu" id="menu">
-      <header class="section-head">
+      <header class="head reveal">
         <p class="eyebrow">Catálogo Navideño 2026</p>
         <h2>Regala y comparte</h2>
-        <p class="section-head__sub">Todas nuestras presentaciones vienen listas para sorprender, con cinta de regalo y tarjeta navideña. Agrega al carrito y envía tu pedido por WhatsApp.</p>
+        <p>Todas nuestras presentaciones vienen listas para sorprender, con cinta de regalo y tarjeta navideña.</p>
       </header>
       <div class="filters" id="filters" role="tablist" aria-label="Categorías"></div>
       <div class="grid" id="grid"></div>
-      <aside class="wholesale">
-        <span aria-hidden="true">🎁</span>
+      <aside class="wholesale reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
         <p><strong>Pedidos al mayor y regalos especiales</strong>Precios especiales a partir de 12 unidades en la Casita Navideña, Mini Panettone y Mini Brownietone. Escríbenos con anticipación para apartar tu pedido y coordinar la entrega.</p>
       </aside>
     </section>
 
-    <!-- ============ BRAND STATEMENT ============ -->
+    <!-- ================= STATEMENT ================= -->
     <section class="statement">
-      <div class="statement__marquee" aria-hidden="true">
+      <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
-          <span>Si cruje, es Cromchis</span><span>✺</span><span>Si cruje, es Cromchis</span><span>✺</span><span>Si cruje, es Cromchis</span><span>✺</span>
-          <span>Si cruje, es Cromchis</span><span>✺</span><span>Si cruje, es Cromchis</span><span>✺</span><span>Si cruje, es Cromchis</span><span>✺</span>
+          <span>Si cruje, es Cromchis</span><span>✺</span><span>Si cruje, es Cromchis</span><span>✺</span><span>Si cruje, es Cromchis</span><span>✺</span><span>Si cruje, es Cromchis</span><span>✺</span>
+          <span>Si cruje, es Cromchis</span><span>✺</span><span>Si cruje, es Cromchis</span><span>✺</span><span>Si cruje, es Cromchis</span><span>✺</span><span>Si cruje, es Cromchis</span><span>✺</span>
         </div>
       </div>
       <div class="statement__inner">
-        <img src="assets/img/brookie.jpg" alt="Brookie Cromchis partido a la mitad con chocolate derretido" class="statement__img" loading="lazy" />
-        <div>
-          <h2>Si cruje,<br /><span>es Cromchis.</span></h2>
+        <div class="statement__pic reveal">
+          <img class="photo" src="assets/img/brookie.jpg" alt="Brookie Cromchis partido a la mitad con chocolate derretido" loading="lazy" />
+          <img class="sticker" src="assets/img/alerta-adictivo.png" alt="Alerta: Cromchis es altamente adictivo" loading="lazy" />
+        </div>
+        <div class="reveal">
+          <h2>Si cruje, <em>es Cromchis.</em></h2>
           <p>Nuestras cromchis y brownies son suaves y crujientes al mismo tiempo, una combinación irresistible horneada al momento.</p>
-          <a href="#menu" class="btn btn--lilac">Quiero probarlas</a>
+          <a href="#cajas" class="btn btn--choco">Arma tu caja</a>
         </div>
       </div>
     </section>
 
-    <!-- ============ HOURS / LOCATION / CONTACT ============ -->
-    <section class="info" id="horarios">
-      <header class="section-head">
+    <!-- ================= HOURS / LOCATION / CONTACT ================= -->
+    <section class="info-sec" id="horarios">
+      <header class="head reveal">
         <p class="eyebrow">Visítanos</p>
         <h2>Horarios y ubicación</h2>
       </header>
       <div class="info__grid">
-        <article class="card-info card-info--hours">
+        <article class="panel reveal">
           <h3>Horario de atención</h3>
           <ul class="hours" id="hoursList">
             <li data-days="1,2,3,4,5"><span>Lunes a Viernes</span><b>10:00 AM – 7:00 PM</b></li>
@@ -129,52 +640,44 @@
           </ul>
           <p class="hours__now" id="hoursNow"></p>
         </article>
-
-        <article class="card-info card-info--place" id="ubicacion">
+        <article class="panel reveal" id="ubicacion">
           <h3>Ubicación</h3>
-          <p class="place">📍 Al frente del Distribuidor<br /><strong>Puente los Samanes, Valencia</strong><br />Carabobo, Venezuela</p>
+          <p class="place">Al frente del Distribuidor<br /><strong>Puente los Samanes, Valencia</strong><br />Carabobo, Venezuela</p>
           <div class="map">
-            <iframe title="Mapa: Puente los Samanes, Valencia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=Distribuidor+Los+Samanes,+Valencia,+Carabobo,+Venezuela&output=embed"></iframe>
+            <iframe title="Mapa: Puente los Samanes, Valencia" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Distribuidor+Los+Samanes,+Valencia,+Carabobo,+Venezuela&output=embed"></iframe>
           </div>
-          <a class="btn btn--dark btn--block" target="_blank" rel="noopener"
-             href="https://www.google.com/maps/search/?api=1&query=Distribuidor+Los+Samanes%2C+Valencia%2C+Carabobo%2C+Venezuela">Cómo llegar</a>
+          <a class="btn btn--choco btn--block" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Distribuidor+Los+Samanes%2C+Valencia%2C+Carabobo%2C+Venezuela">Cómo llegar</a>
         </article>
-
-        <article class="card-info card-info--contact">
+        <article class="panel reveal">
           <h3>Contacto</h3>
           <a class="contact-row" href="https://wa.me/584123418039" target="_blank" rel="noopener">
-            <span class="contact-row__ico contact-row__ico--wa">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
-            </span>
+            <span class="contact-row__ico contact-row__ico--wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></span>
             <span><small>WhatsApp</small><strong>+58 412-3418039</strong></span>
           </a>
           <a class="contact-row" href="tel:+584123418039">
-            <span class="contact-row__ico">📞</span>
+            <span class="contact-row__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></span>
             <span><small>Llamar</small><strong>0412-3418039</strong></span>
           </a>
           <a class="contact-row" href="https://instagram.com/cromchis" target="_blank" rel="noopener">
-            <span class="contact-row__ico contact-row__ico--ig">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
-            </span>
+            <span class="contact-row__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span>
             <span><small>Instagram</small><strong>@cromchis</strong></span>
           </a>
-          <p class="contact-note">🛵 Pickup y Delivery en Valencia. Escríbenos para coordinar tu pedido.</p>
+          <p class="contact-note">Pickup y Delivery en Valencia. Escríbenos para coordinar tu pedido.</p>
         </article>
       </div>
     </section>
   </main>
 
-  <!-- ============ FOOTER ============ -->
+  <!-- ================= FOOTER ================= -->
   <footer class="footer">
     <div class="footer__brand">
-      <img src="assets/img/logo.png" alt="Logo Cromchis" width="64" height="64" loading="lazy" />
+      <img src="personaje-1.png" alt="Personaje de Cromchis" width="640" height="524" loading="lazy" />
       <div>
         <strong>Cromchis</strong>
-        <p>Tu sitio dulce y crujiente 🍪</p>
+        <p>Tu sitio dulce y crujiente</p>
       </div>
     </div>
-    <nav class="footer__links" aria-label="Redes">
+    <nav class="footer__links" aria-label="Redes y secciones">
       <a href="https://instagram.com/cromchis" target="_blank" rel="noopener">Instagram · @cromchis</a>
       <a href="https://wa.me/584123418039" target="_blank" rel="noopener">WhatsApp · +58 412-3418039</a>
       <a href="#horarios">Horarios</a>
@@ -183,27 +686,26 @@
     <p class="footer__legal">© <span id="year"></span> Cromchis · Valencia, Venezuela. Horneado al momento y con mucho amor.</p>
   </footer>
 
-  <!-- ============ CART DRAWER ============ -->
+  <!-- ================= CART DRAWER ================= -->
   <div class="overlay" id="overlay" hidden></div>
-  <aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true" tabindex="-1">
+  <aside class="drawer" id="drawer" aria-label="Tu pedido" aria-hidden="true" tabindex="-1">
     <header class="drawer__head">
       <h2>Tu pedido</h2>
-      <button class="icon-btn" id="cartClose" aria-label="Cerrar carrito">✕</button>
+      <button class="icon-btn" id="cartClose" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </header>
-
     <div class="drawer__body">
+      <div id="boxBlock"></div>
       <ul class="cart-list" id="cartList"></ul>
       <div class="cart-empty" id="cartEmpty">
-        <img src="assets/img/logo.png" alt="" width="72" height="72" />
-        <p><strong>Tu carrito está vacío</strong><br />¡Agrega unas cromchis y empieza a crujir!</p>
-        <a href="#menu" class="btn btn--lime" data-close>Ver Menú</a>
+        <img src="personaje-1.png" alt="" width="640" height="524" />
+        <p><strong>Tu pedido está vacío</strong><br />Elige una caja y tus sabores favoritos para empezar.</p>
+        <a href="#cajas" class="btn btn--choco" data-close>Arma tu caja</a>
       </div>
-
       <form class="checkout" id="checkout" novalidate>
         <fieldset class="mode">
           <legend>¿Cómo lo quieres?</legend>
-          <label><input type="radio" name="mode" value="Pickup" checked /><span>🏪 Pickup</span></label>
-          <label><input type="radio" name="mode" value="Delivery" /><span>🛵 Delivery</span></label>
+          <label><input type="radio" name="mode" value="Pickup" checked /><span>Pickup</span></label>
+          <label><input type="radio" name="mode" value="Delivery" /><span>Delivery</span></label>
         </fieldset>
         <label class="field">
           <span>Tu nombre *</span>
@@ -215,32 +717,586 @@
         </label>
         <label class="field">
           <span>Nota (opcional)</span>
-          <textarea name="note" id="custNote" rows="2" placeholder="Sabores, hora de retiro, dedicatoria…"></textarea>
+          <textarea name="note" id="custNote" rows="2" placeholder="Alergias, hora de retiro, dedicatoria…"></textarea>
         </label>
         <p class="form-error" id="formError" role="alert"></p>
-        <a class="btn btn--dark btn--block" id="waFallback" target="_blank" rel="noopener" hidden>Abrir WhatsApp para enviar el pedido</a>
+        <a class="btn btn--line btn--block" id="waFallback" target="_blank" rel="noopener" hidden>Abrir WhatsApp para enviar el pedido</a>
       </form>
     </div>
-
     <footer class="drawer__foot" id="drawerFoot">
-      <div class="totals"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
-      <p class="totals__hint" id="deliveryHint">El costo de delivery se confirma por WhatsApp según tu zona.</p>
-      <button class="btn btn--wa btn--block" id="sendOrder" type="submit" form="checkout">
-        <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+      <div class="totals"><span>Total</span><strong id="total">0,00 €</strong></div>
+      <p class="totals__hint" id="deliveryHint" hidden>El costo de delivery se confirma por WhatsApp según tu zona.</p>
+      <button class="btn btn--choco btn--block" id="sendOrder" type="submit" form="checkout">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
         Enviar pedido por WhatsApp
       </button>
     </footer>
   </aside>
 
-  <!-- Floating cart for mobile -->
-  <button class="fab" id="fab" aria-label="Ver carrito" hidden>
-    <span>Ver pedido</span><b id="fabCount">0</b><strong id="fabTotal">$0.00</strong>
+  <button class="fab" id="fab" type="button" aria-label="Ver tu pedido" hidden>
+    <span>Ver pedido</span><b id="fabCount">0</b><strong id="fabTotal">0,00 €</strong>
   </button>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="products.js"></script>
-  <script src="app.js"></script>
+  <script>
+  {
+  /* =====================================================================
+     DATOS EDITABLES · Cromchis
+     ---------------------------------------------------------------------
+     Cambia aquí números, precios, sabores y productos. No hace falta tocar
+     nada más del archivo.
+     - Un precio desconocido se escribe "Consultar" (con comillas): se
+       muestra así, no se suma y el total avisa "+ ítems por consultar".
+     - Precios en número con punto decimal: 3.5
+     ===================================================================== */
+  const WHATSAPP_NUMBER = "584123418039";
+
+  const CURRENCY = { symbol: "€", position: "after", decimalSep: ",", decimals: 2 };
+
+  // Sabores del carrusel (los 4 sabores de galleta del catálogo oficial).
+  // "art" elige el dibujo de la galleta: chips · smores · crumble · turron
+  const FLAVORS = [
+    { id: "chocochips", name: "Chocochips", art: "chips", tags: ["Chispas de chocolate", "Relleno de Nutella"], desc: "Nuestra clásica: chispas de chocolate por todas partes y un corazón cremoso de Nutella." },
+    { id: "smores", name: "S'mores", art: "smores", tags: ["Malvavisco", "Chocolate"], desc: "Malvavisco tostado y chocolate, como la fogata más dulce." },
+    { id: "crumble-manzana", name: "Crumble de manzana", art: "crumble", tags: ["Manzana", "Crumble"], desc: "Manzana y un crumble crujiente encima: sabe a postre de la abuela." },
+    { id: "turron", name: "Turrón, almendra y chocolate blanco de avellana", art: "turron", tags: ["Turrón", "Almendra", "Chocolate blanco de avellana"], desc: "El sabor de la Navidad en una galleta rellena." },
+  ];
+  const COOKIE_NOTE = "Galleta grande de 110 g, rellena · crujiente por fuera, suave por dentro";
+
+  // Cajas para armar. Precio pendiente → "Consultar"
+  const BOXES = [
+    { size: 4,  price: "Consultar", text: "Para ti y alguien especial.", tone: "#EDB3CB" },
+    { size: 6,  price: "Consultar", text: "La favorita para compartir en casa.", tone: "#DFAA80" },
+    { size: 12, price: "Consultar", text: "Para la oficina, la familia o regalar.", tone: "#C9998A" },
+  ];
+
+  const CATEGORIES = [
+    { id: "all", label: "Todo" },
+    { id: "regalar", label: "Para regalar" },
+    { id: "cuchareables", label: "Cuchareables" },
+    { id: "panettones", label: "Panettones" },
+    { id: "latas", label: "Latas de Navidad" },
+  ];
+
+  const SABORES_GALLETA = ["Crumble de manzana", "Turrón, almendra y chocolate blanco de avellana", "S'mores", "Chocochips"];
+
+  // Catálogo Navideño 2026 (PDF oficial)
+  const PRODUCTS = [
+    { id: "casa-navidena", name: "Casa Navideña", category: "regalar", desc: "Una casita dulce navideña de 100 g, llena de 20 mini galletas.", price: 3, img: "assets/img/catalogo/casa-navidena.webp", tag: "", available: true },
+    { id: "mini-panettone", name: "Mini Panettone", category: "regalar", desc: "Porción individual de 100 g, llena de sabor. Pensado para regalar.", price: 3.5, img: "assets/img/catalogo/mini-panettone.webp", tag: "", flavors: ["Frutas confitadas", "Chispas de chocolate"], available: true },
+    { id: "mini-brownietone", name: "Mini Brownietone", category: "regalar", desc: "Fusión de brownie y panettone de 100 g con nueces, naranjas confitadas y chispas de chocolate. Bañado de Nutella y mix de toppings.", price: 3.5, img: "assets/img/catalogo/mini-brownietone.webp", tag: "Favorito", available: true },
+    { id: "cajita-navidena", name: "Cajita Navideña", category: "regalar", desc: "Caja temática con tarjeta navideña y 1 galleta rellena de 110 g a elegir.", price: 4.5, img: "assets/img/catalogo/cajita-navidena.webp", tag: "", flavors: SABORES_GALLETA, available: true },
+    { id: "cromchis-mini-box", name: "Cromchis Mini Box", category: "regalar", desc: "Caja navideña con 50 mini galletas y tarjeta de dedicatoria.", price: 6, img: "assets/img/catalogo/cromchis-mini-box.webp", tag: "", available: true },
+    { id: "duo-navideno", name: "Dúo Navideño Cromchis", category: "regalar", desc: "Caja temática con tarjeta y 2 galletas grandes rellenas de 110 g. Escribe tus 2 sabores en la nota del pedido.", price: 6.5, img: "assets/img/catalogo/duo-navideno.webp", tag: "", available: true },
+    { id: "cromchis-cuchareable", name: "Cromchis Cuchareable", category: "cuchareables", desc: "Galleta de 200 g ideal para disfrutar a cucharadas.", price: 5.5, img: "assets/img/catalogo/cromchis-cuchareable.webp", tag: "Favorito", flavors: SABORES_GALLETA, available: true },
+    { id: "brownie-cuchareable", name: "Brownie Cuchareable", category: "cuchareables", desc: "Brownie fudgy de 200 g: superficie crujiente por fuera, centro suave y húmedo por dentro.", price: 5, img: "assets/img/catalogo/brownie-cuchareable.webp", tag: "", available: true },
+    { id: "panettone-tradicional", name: "Panettone Tradicional", category: "panettones", desc: "Esponjoso y aromático, 400 g, artesanal con frutas confitadas. Bañado en chocolate avellanado con toppings. Con tarjeta de dedicatoria.", price: 7, img: "assets/img/catalogo/panettone.webp", tag: "", available: true },
+    { id: "panettone-chispas", name: "Panettone Chispas de Chocolate", category: "panettones", desc: "Masa suave de 400 g cargada de chocolate en cada rebanada. Bañado en chocolate avellanado. Con tarjeta incluida.", price: 8, img: "assets/img/catalogo/panettone.webp", tag: "", available: true },
+    { id: "panettone-relleno", name: "Panettone Relleno", category: "panettones", desc: "Panettone artesanal de 400 g con chispas de chocolate y cremoso relleno de chocolate avellanado. Con tarjeta incluida.", price: 11, img: "assets/img/catalogo/panettone.webp", tag: "", available: true },
+    { id: "brownietone-navideno", name: "Brownietone Navideño", category: "panettones", desc: "Brownie fudgy de 400 g en molde festivo con nueces, naranjas confitadas y chispas, bañado en chocolate avellanado. Con empaque de regalo y tarjeta.", price: 10, img: "assets/img/catalogo/brownietone-2.webp", tag: "Nuevo", available: true },
+    { id: "lata-galleta-cuchareable", name: "Lata de Galleta Cuchareable", category: "latas", desc: "Lata metálica coleccionable con nuestra galleta rellena de 200 g, suave por dentro y crujiente por fuera.", price: 6.5, img: "assets/img/catalogo/lata-galleta-cuchareable.webp", tag: "", flavors: ["Crumble de manzana", "Turrón, almendra y chocolate blanco de avellana", "S'mores (malvavisco y chocolate)", "Chocochips (relleno de Nutella)"], available: true },
+    { id: "lata-dulce-mesa", name: "Lata Navideña Dulce Mesa", category: "latas", desc: "60 mini galletas crujientes por fuera y suaves por dentro, listas para compartir en cada reunión familiar.", price: 8.5, img: "assets/img/catalogo/lata-dulce-mesa.webp", tag: "", available: true },
+    { id: "lata-compartir-dipear", name: "Lata Familiar “Compartir & Dipear”", category: "latas", desc: "50 mini galletas con un cremoso dip para sumergir. Lata de colección con cinta de regalo y tarjeta de dedicatoria.", price: 11.5, img: "assets/img/catalogo/lata-compartir-dipear.webp", tag: "Favorito", available: true },
+    { id: "lata-familiar-galleta", name: "Lata Familiar Cuchareable de Galleta", category: "latas", desc: "500 g de galleta horneada al momento para disfrutar a cucharadas en familia. Con cinta de regalo y tarjeta.", price: 16, img: "assets/img/catalogo/lata-familiar-galleta.webp", tag: "", flavors: ["Crumble de manzana", "Turrón y almendra", "S'mores", "Chocochips"], available: true },
+    { id: "lata-brownie", name: "Lata Navideña de Brownie", category: "latas", desc: "Brownie fudgy de 200 g en formato cuchareable, decorado con motivos navideños, en lata de colección.", price: 7, img: "assets/img/catalogo/lata-brownie.webp", tag: "", available: true },
+    { id: "lata-rectangular-brownie", name: "Lata Rectangular de Brownie", category: "latas", desc: "Brownie fudgy rectangular de 400 g, perfecto para compartir en familia. Con cinta de regalo y tarjeta.", price: 13.5, img: "assets/img/catalogo/lata-rectangular-brownie.webp", tag: "", available: true },
+    { id: "lata-familiar-brownie", name: "Lata Familiar de Brownie", category: "latas", desc: "Brownie fudgy cuadrado grande de 800 g, súper generoso para reuniones o para regalar. Con cinta y tarjeta.", price: 23, img: "assets/img/catalogo/lata-familiar-brownie.webp", tag: "", available: true },
+  ];
+
+  const TZ = "America/Caracas";
+  const SCHEDULE = { 0: null, 1: [10, 19], 2: [10, 19], 3: [10, 19], 4: [10, 19], 5: [10, 19], 6: [10, 16] };
+  /* ======================= fin de datos editables ======================= */
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const isNum = (v) => typeof v === "number" && isFinite(v);
+  const money = (n) => {
+    const v = n.toFixed(CURRENCY.decimals).replace(".", CURRENCY.decimalSep);
+    return CURRENCY.position === "after" ? `${v} ${CURRENCY.symbol}` : CURRENCY.symbol + v;
+  };
+  const priceLabel = (p) => (isNum(p) ? money(p) : "Consultar");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const byId = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
+  const flavorById = Object.fromEntries(FLAVORS.map((f) => [f.id, f]));
+  const SIZES = BOXES.map((b) => b.size).sort((a, b) => a - b);
+  const MAX_BOX = SIZES[SIZES.length - 1];
+
+  /* ---------------- illustrated cookies (SVG) ---------------- */
+  let uid = 0;
+  function rand(seed) { let s = seed % 2147483647 || 1; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+  function cookieSVG(kind, seed = 7) {
+    const R = rand(seed * 97 + kind.length * 131), id = "ck" + (++uid);
+    const n = 56, pts = [], p1 = R() * 6, p2 = R() * 6;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const r = 100 + 4.5 * Math.sin(3 * a + p1) + 2.5 * Math.sin(7 * a + p2) + (R() - .5) * 3.5;
+      pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+    }
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    let d = `M${mid(pts[n - 1], pts[0]).map((v) => v.toFixed(1))}`;
+    for (let i = 0; i < n; i++) { const m = mid(pts[i], pts[(i + 1) % n]); d += `Q${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)} ${m[0].toFixed(1)},${m[1].toFixed(1)}`; }
+    d += "Z";
+    const placed = [];
+    const spot = (minD, maxR = 78) => {
+      for (let t = 0; t < 60; t++) {
+        const a = R() * Math.PI * 2, r = Math.sqrt(R()) * maxR, x = Math.cos(a) * r, y = Math.sin(a) * r;
+        if (placed.every((q) => Math.hypot(q[0] - x, q[1] - y) > minD)) { placed.push([x, y]); return [x, y]; }
+      }
+      return null;
+    };
+    const blob = (x, y, rad, k) => {
+      let s = "";
+      for (let i = 0; i < k; i++) { const a = (i / k) * Math.PI * 2 + R(), r = rad * (.7 + R() * .4); s += `${(x + Math.cos(a) * r).toFixed(1)},${(y + Math.sin(a) * r).toFixed(1)} `; }
+      return s;
+    };
+    let tex = "", top = "";
+    for (let i = 0; i < 46; i++) { const a = R() * 6.28, r = Math.sqrt(R()) * 88; tex += `<circle cx="${(Math.cos(a) * r).toFixed(1)}" cy="${(Math.sin(a) * r).toFixed(1)}" r="${(1 + R() * 1.8).toFixed(1)}" fill="${R() > .4 ? "#B36B3C" : "#F6D8A6"}" opacity=".45"/>`; }
+    for (let i = 0; i < 6; i++) {
+      const a = R() * 6.28, r = 15 + R() * 55; let x = Math.cos(a) * r, y = Math.sin(a) * r, s = `M${x.toFixed(1)},${y.toFixed(1)}`;
+      for (let k = 0; k < 3; k++) { x += (R() - .5) * 26; y += (R() - .5) * 26; s += `L${x.toFixed(1)},${y.toFixed(1)}`; }
+      tex += `<path d="${s}" stroke="#9C5A33" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>`;
+    }
+    const chunk = (n2, minD = 20) => {
+      for (let i = 0; i < n2; i++) {
+        const p = spot(minD); if (!p) continue;
+        const sz = 7 + R() * 5;
+        top += `<polygon points="${blob(p[0], p[1], sz, 6)}" fill="#3B1C13"/><ellipse cx="${(p[0] - sz * .25).toFixed(1)}" cy="${(p[1] - sz * .3).toFixed(1)}" rx="${(sz * .35).toFixed(1)}" ry="${(sz * .2).toFixed(1)}" fill="#7A4A36" opacity=".8"/>`;
+      }
+    };
+    if (kind === "chips") chunk(15, 22);
+    if (kind === "smores") {
+      for (let i = 0; i < 5; i++) {
+        const p = spot(34, 70); if (!p) continue; const rot = (R() * 90).toFixed(0);
+        top += `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${rot})"><rect x="-13" y="-10" width="26" height="20" rx="8" fill="url(#${id}m)" stroke="#D29A63" stroke-width="2"/><ellipse cx="-3" cy="-4" rx="6" ry="3" fill="#fff" opacity=".85"/></g>`;
+      }
+      chunk(6, 22);
+      for (let i = 0; i < 10; i++) { const p = spot(12); if (p) top += `<rect x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" width="7" height="6" rx="1.5" fill="#C98B52" transform="rotate(${(R() * 90).toFixed(0)} ${p[0].toFixed(1)} ${p[1].toFixed(1)})"/>`; }
+    }
+    if (kind === "crumble") {
+      for (let i = 0; i < 8; i++) {
+        const p = spot(26, 72); if (!p) continue; const rot = (R() * 90).toFixed(0);
+        top += `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${rot})"><rect x="-8" y="-8" width="16" height="16" rx="4" fill="#F4E4A6" stroke="#D9B865" stroke-width="1.6"/><path d="M-8 -6 Q-8 -8 -6 -8 H6" stroke="#C4483C" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`;
+      }
+      for (let i = 0; i < 20; i++) { const p = spot(11); if (p) top += `<polygon points="${blob(p[0], p[1], 4 + R() * 3, 7)}" fill="#F1D6A3" stroke="#D2A86E" stroke-width="1"/>`; }
+      for (let i = 0; i < 30; i++) { const a = R() * 6.28, r = Math.sqrt(R()) * 80; top += `<circle cx="${(Math.cos(a) * r).toFixed(1)}" cy="${(Math.sin(a) * r).toFixed(1)}" r=".9" fill="#7B3F22" opacity=".7"/>`; }
+    }
+    if (kind === "turron") {
+      for (let i = 0; i < 7; i++) { const p = spot(24, 72); if (p) top += `<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="12" ry="6" fill="#F7E3BD" stroke="#C69A60" stroke-width="1.6" transform="rotate(${(R() * 180).toFixed(0)} ${p[0].toFixed(1)} ${p[1].toFixed(1)})"/>`; }
+      for (let i = 0; i < 6; i++) { const p = spot(20, 74); if (p) top += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6.5" fill="#FFF7EA" stroke="#E4CFAE" stroke-width="1.4"/><circle cx="${(p[0] - 2).toFixed(1)}" cy="${(p[1] - 2).toFixed(1)}" r="2" fill="#fff"/>`; }
+      for (let i = 0; i < 4; i++) { const p = spot(20, 70); if (p) top += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="7.5" fill="#97582F"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#C98F5B"/>`; }
+    }
+    const ba = -0.75 + R() * .3, bx = Math.cos(ba) * 104, by = Math.sin(ba) * 104;
+    const bites = [[0, 0, 22], [-.42, 0, 15], [.42, 0, 15]].map(([o, , r]) => `<circle cx="${(Math.cos(ba + o) * 104).toFixed(1)}" cy="${(Math.sin(ba + o) * 104).toFixed(1)}" r="${r}" fill="#000"/>`).join("");
+    return `<svg viewBox="-120 -120 240 240" aria-hidden="true" focusable="false"><defs>
+      <radialGradient id="${id}g" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#F3C890"/><stop offset=".55" stop-color="#DFA266"/><stop offset=".85" stop-color="#C37C45"/><stop offset="1" stop-color="#9A5731"/></radialGradient>
+      <linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".7" stop-color="#FBE9D4"/><stop offset="1" stop-color="#E7B07A"/></linearGradient>
+      <mask id="${id}k"><rect x="-130" y="-130" width="260" height="260" fill="#fff"/>${bites}</mask></defs>
+      <g mask="url(#${id}k)"><path d="${d}" fill="url(#${id}g)"/><path d="${d}" fill="none" stroke="#8B4A28" stroke-width="5" opacity=".35"/>${tex}${top}
+      <ellipse cx="-30" cy="-38" rx="42" ry="22" fill="#fff" opacity=".08" transform="rotate(-25 -30 -38)"/></g></svg>`;
+  }
+
+  /* ---------------- state ---------------- */
+  const CART_KEY = "cromchis-cart-v2", BOX_KEY = "cromchis-box-v1", SEP = "::";
+  const keyOf = (id, flavor) => (flavor ? id + SEP + flavor : id);
+  const parseKey = (k) => { const i = k.indexOf(SEP); return i < 0 ? { id: k, flavor: "" } : { id: k.slice(0, i), flavor: k.slice(i + SEP.length) }; };
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (_) { return d; } };
+  const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+
+  let cart = load(CART_KEY, {});
+  Object.keys(cart).forEach((k) => { const p = byId[parseKey(k).id]; if (!p || !p.available || !(cart[k] > 0)) delete cart[k]; });
+  let box = load(BOX_KEY, { size: null, items: {} });
+  if (!box || typeof box !== "object") box = { size: null, items: {} };
+  box.items = box.items || {};
+  Object.keys(box.items).forEach((f) => { if (!flavorById[f] || !(box.items[f] > 0)) delete box.items[f]; });
+  if (box.size && !SIZES.includes(box.size)) box.size = null;
+
+  const save = () => { store(CART_KEY, cart); store(BOX_KEY, box); };
+  const boxCount = () => Object.values(box.items).reduce((a, b) => a + b, 0);
+  const fitSize = (n) => SIZES.find((s) => s >= n) || MAX_BOX;
+  const boxSize = () => (box.size ? Math.max(box.size, fitSize(boxCount())) : boxCount() ? fitSize(boxCount()) : null);
+  const boxActive = () => !!box.size || boxCount() > 0;
+  const boxPrice = () => { const b = BOXES.find((x) => x.size === boxSize()); return b ? b.price : "Consultar"; };
+  const qtyOf = (id) => Object.entries(cart).reduce((a, [k, q]) => a + (parseKey(k).id === id ? q : 0), 0);
+  const units = () => Object.values(cart).reduce((a, b) => a + b, 0) + (boxActive() ? 1 : 0);
+  function totals() {
+    let sum = 0, pending = false;
+    Object.entries(cart).forEach(([k, q]) => { const p = byId[parseKey(k).id].price; if (isNum(p)) sum += p * q; else pending = true; });
+    if (boxActive()) { const bp = boxPrice(); if (isNum(bp)) sum += bp; else pending = true; }
+    return { sum, pending };
+  }
+  const totalText = () => { const t = totals(); return t.pending ? `${money(t.sum)} + ítems por consultar` : money(t.sum); };
+
+  /* ---------------- toast ---------------- */
+  let tId;
+  function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("is-on"); clearTimeout(tId); tId = setTimeout(() => el.classList.remove("is-on"), 2200); }
+
+  /* ---------------- fly to the box ---------------- */
+  function pop(el) { if (!el) return; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+  function flyTo(fromEl, html, done) {
+    const target = window.innerWidth >= 900 || $("#fab").hidden ? $("#cartOpen") : $("#fab");
+    const tgt = (target.offsetParent ? target : $("#cartOpen")).getBoundingClientRect();
+    const fr = fromEl.getBoundingClientRect();
+    if (reduceMotion || !fr.width) { done(); return; }
+    const size = Math.min(fr.width, 220);
+    const fl = document.createElement("div");
+    fl.className = "flyer";
+    fl.style.cssText = `left:0;top:0;width:${size}px;height:${size}px`;
+    fl.innerHTML = html;
+    document.body.appendChild(fl);
+    const x0 = fr.left + fr.width / 2 - size / 2, y0 = fr.top + fr.height / 2 - size / 2;
+    const x2 = tgt.left + tgt.width / 2 - size / 2, y2 = tgt.top + tgt.height / 2 - size / 2;
+    const cx = (x0 + x2) / 2 + (x2 > x0 ? 60 : -60), cy = Math.min(y0, y2) - 160;
+    const frames = [];
+    for (let i = 0; i <= 30; i++) {
+      const u = i / 30, t = u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2;
+      const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t ** 2 * x2;
+      const y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t ** 2 * y2;
+      const s = 1 - .86 * t, r = 540 * t;
+      frames.push({ transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${r.toFixed(0)}deg) scale(${s.toFixed(3)})`, opacity: u > .92 ? .4 : 1 });
+    }
+    const anim = fl.animate(frames, { duration: 950, easing: "linear", fill: "forwards" });
+    anim.onfinish = () => { fl.remove(); done(); pop(target); if (target !== $("#cartOpen")) pop($("#cartOpen")); };
+  }
+
+  /* ---------------- flavors carousel ---------------- */
+  const slidesEl = $("#slides"), dotsEl = $("#dots"), info = $("#info");
+  let cur = 0;
+  slidesEl.innerHTML = FLAVORS.map((f, i) => `<div class="slide" data-i="${i}" role="group" aria-roledescription="sabor" aria-label="${esc(f.name)}">${cookieSVG(f.art, i + 3)}</div>`).join("");
+  dotsEl.innerHTML = FLAVORS.map((f, i) => `<button type="button" role="tab" aria-label="${esc(f.name)}" data-dot="${i}"></button>`).join("");
+  $("#cTot").textContent = String(FLAVORS.length).padStart(2, "0");
+  const slides = [...slidesEl.children];
+
+  function show(i, first) {
+    const n = FLAVORS.length;
+    cur = (i + n) % n;
+    slides.forEach((s, k) => {
+      const pos = (k - cur + n) % n;
+      s.className = "slide " + (pos === 0 ? "is-active" : pos === 1 ? "is-next" : pos === n - 1 ? "is-prev" : "is-hidden");
+      s.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
+    });
+    [...dotsEl.children].forEach((d, k) => d.setAttribute("aria-current", k === cur ? "true" : "false"));
+    $("#cIdx").textContent = String(cur + 1).padStart(2, "0");
+    const f = FLAVORS[cur];
+    $("#fName").textContent = f.name;
+    $("#fTags").innerHTML = f.tags.map((t) => `<li>${esc(t)}</li>`).join("");
+    $("#fDesc").textContent = `${f.desc} ${COOKIE_NOTE}.`;
+    if (!first) { info.classList.remove("swap"); void info.offsetWidth; info.classList.add("swap"); }
+  }
+  $("#prevBtn").addEventListener("click", () => show(cur - 1));
+  $("#nextBtn").addEventListener("click", () => show(cur + 1));
+  dotsEl.addEventListener("click", (e) => { const d = e.target.closest("[data-dot]"); if (d) show(+d.dataset.dot); });
+  slidesEl.addEventListener("click", (e) => { const s = e.target.closest(".slide.is-next"); if (s) show(cur + 1); });
+  $("#sabores").addEventListener("keydown", (e) => {
+    if (e.target.matches("input,textarea,select")) return;
+    if (e.key === "ArrowRight") { show(cur + 1); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { show(cur - 1); e.preventDefault(); }
+  });
+  { // swipe
+    const stage = $("#stage"); let sx = null, sy = 0;
+    stage.addEventListener("pointerdown", (e) => { sx = e.clientX; sy = e.clientY; });
+    stage.addEventListener("pointerup", (e) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+    });
+    stage.addEventListener("pointercancel", () => { sx = null; });
+  }
+
+  function addFlavor() {
+    const f = FLAVORS[cur];
+    const n = boxCount();
+    if (n >= MAX_BOX) { toast(`Tu caja de ${MAX_BOX} está llena. Para más, escríbenos por WhatsApp.`); return; }
+    const before = boxSize();
+    const art = slides[cur].querySelector("svg");
+    box.items[f.id] = (box.items[f.id] || 0) + 1;
+    if (box.size && box.size < boxCount()) box.size = fitSize(boxCount());
+    save();
+    const after = boxSize();
+    renderAll(true);
+    flyTo(art, art.outerHTML, () => { renderBadges(); });
+    if (before && after > before) toast(`Pasamos tu pedido a la caja de ${after} 🍪`);
+    else if (!box.size && n === 0) toast(`${f.name} a tu caja. ¡Sigue eligiendo!`);
+    else if (boxCount() === after) toast(`¡Caja de ${after} completa! 🎉`);
+    else toast(`${f.name} agregada · ${boxCount()} de ${after}`);
+  }
+  $("#addFlavor").addEventListener("click", addFlavor);
+
+  /* ---------------- boxes ---------------- */
+  const boxRow = $("#boxRow");
+  const kinds = FLAVORS.map((f) => f.art);
+  boxRow.innerHTML = BOXES.map((b, i) => `
+    <article class="box reveal" data-size="${b.size}" style="--n:${b.tone}">
+      <span class="box__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div class="box__art">
+        <span class="box__num" aria-hidden="true">${b.size}</span>
+        <div class="box__stack">${[0, 1, 2].map((k) => cookieSVG(kinds[(i + k) % kinds.length], 40 + i * 5 + k)).join("")}</div>
+      </div>
+      <h3>Caja de ${b.size} Cromchis</h3>
+      <p>${esc(b.text)}</p>
+      <div class="box__foot">
+        <span class="${isNum(b.price) ? "price" : "price price--ask"}">${priceLabel(b.price)}</span>
+        <button class="btn btn--choco" type="button" data-box="${b.size}">Elegir caja de ${b.size}</button>
+      </div>
+    </article>`).join("");
+  boxRow.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-box]"); if (!b) return;
+    const size = +b.dataset.box;
+    if (boxCount() > size) { toast(`Ya tienes ${boxCount()} sabores: elige una caja de ${fitSize(boxCount())} o más.`); return; }
+    box.size = size; save(); renderAll();
+    toast(`Caja de ${size} lista. Ahora elige tus sabores 🍪`);
+    setTimeout(() => $("#sabores").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }), 350);
+  });
+
+  /* ---------------- catalog ---------------- */
+  const filters = $("#filters"), grid = $("#grid");
+  let activeCat = "all";
+  filters.innerHTML = CATEGORIES.filter((c) => c.id === "all" || PRODUCTS.some((p) => p.category === c.id))
+    .map((c) => `<button class="chip" type="button" role="tab" data-cat="${c.id}" aria-selected="${c.id === activeCat}">${esc(c.label)}</button>`).join("");
+  filters.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cat]"); if (!b) return;
+    activeCat = b.dataset.cat;
+    filters.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-selected", x === b));
+    renderGrid();
+  });
+
+  function cardHTML(p) {
+    const hasFlavors = Array.isArray(p.flavors) && p.flavors.length > 0;
+    const qty = qtyOf(p.id);
+    const media = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" />` : `<img src="assets/img/logo-choco.png" alt="" />`;
+    const action = !p.available ? `<button class="add" disabled>Agotado</button>`
+      : hasFlavors
+        ? `<label class="flavor"><span class="sr">Sabor de ${esc(p.name)}</span><select data-flavor-for="${p.id}">${p.flavors.map((f) => `<option>${esc(f)}</option>`).join("")}</select></label>
+           <button type="button" class="add" data-add-flavor="${p.id}">+ Agregar${qty ? ` (${qty})` : ""}</button>`
+        : qty
+          ? `<div class="stepper" aria-label="Cantidad de ${esc(p.name)}"><button type="button" data-dec="${p.id}" aria-label="Quitar uno">−</button><span>${qty}</span><button type="button" data-inc="${p.id}" aria-label="Agregar uno">+</button></div>`
+          : `<button type="button" class="add" data-inc="${p.id}">+ Agregar</button>`;
+    return `<article class="card${qty ? " in-cart" : ""}" data-id="${p.id}">
+      <div class="card__media">${media}${p.tag ? `<span class="card__tag">${esc(p.tag)}</span>` : ""}${qty ? `<span class="card__qty" aria-label="${qty} en tu pedido">${qty}</span>` : ""}</div>
+      <div class="card__body"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+        <div class="card__foot"><span class="price">${priceLabel(p.price)}</span>${action}</div></div>
+    </article>`;
+  }
+  function renderGrid() { grid.innerHTML = PRODUCTS.filter((p) => activeCat === "all" || p.category === activeCat).map(cardHTML).join(""); }
+  function refreshCard(id) {
+    const el = grid.querySelector(`[data-id="${id}"]`); if (!el) return;
+    const sel = el.querySelector("select"), keep = sel ? sel.value : null;
+    el.outerHTML = cardHTML(byId[id]);
+    const fresh = grid.querySelector(`[data-id="${id}"]`);
+    if (keep !== null) { const s = fresh.querySelector("select"); if (s) s.value = keep; }
+  }
+
+  function setQty(key, q, fromEl) {
+    const { id, flavor } = parseKey(key), p = byId[id];
+    if (!p || !p.available) return;
+    const prev = cart[key] || 0;
+    if (q <= 0) delete cart[key]; else cart[key] = Math.min(q, 99);
+    save(); refreshCard(id);
+    const added = q > prev && fromEl;
+    renderAll(added);
+    if (added) {
+      const img = fromEl.closest(".card")?.querySelector(".card__media img") || null;
+      const src = grid.querySelector(`[data-id="${id}"] .card__media img`) || img;
+      if (src) flyTo(src, `<img src="${esc(src.getAttribute("src"))}" alt="" />`, renderBadges); else renderBadges();
+      toast(`${p.name}${flavor ? ` (${flavor})` : ""} agregado`);
+    }
+  }
+
+  /* ---------------- cart drawer ---------------- */
+  const drawer = $("#drawer"), overlay = $("#overlay"), listEl = $("#cartList"), boxBlock = $("#boxBlock");
+  function renderBox() {
+    if (!boxActive()) { boxBlock.innerHTML = ""; return; }
+    const n = boxCount(), size = boxSize(), left = size - n;
+    const rows = Object.entries(box.items).map(([fid, q]) => `<li><span>${esc(flavorById[fid].name)}</span>
+      <div class="stepper stepper--sm"><button type="button" data-bdec="${fid}" aria-label="Quitar uno">−</button><span>${q}</span><button type="button" data-binc="${fid}" aria-label="Agregar uno">+</button></div></li>`).join("");
+    boxBlock.innerHTML = `<div class="mybox">
+      <div class="mybox__top"><strong>Caja de ${size} Cromchis</strong><b>${priceLabel(boxPrice())}</b></div>
+      <div class="meter" aria-hidden="true"><i style="width:${Math.min(100, (n / size) * 100)}%"></i></div>
+      <p class="mybox__hint">${n} de ${size} sabores${left > 0 ? ` · te faltan ${left}: <a href="#sabores" data-close>elegir sabores</a>` : " · ¡completa!"}</p>
+      ${rows ? `<ul>${rows}</ul>` : ""}
+      <div class="sizes"><span>Tamaño:</span>${SIZES.map((s) => `<button type="button" data-size="${s}" aria-pressed="${s === size}" ${s < n ? "disabled" : ""}>${s}</button>`).join("")}
+        <button type="button" class="link" data-boxdel style="margin-left:auto">Quitar caja</button></div>
+    </div>`;
+  }
+  function renderLines() {
+    listEl.innerHTML = Object.entries(cart).map(([key, q]) => {
+      const { id, flavor } = parseKey(key), p = byId[id];
+      return `<li class="line"><div class="line__img"><img src="${esc(p.img || "assets/img/logo-choco.png")}" alt="" /></div>
+        <div class="line__info"><strong>${esc(p.name)}</strong>${flavor ? `<em class="line__flavor">${esc(flavor)}</em>` : ""}<small>${priceLabel(p.price)} c/u</small>
+          <div class="stepper stepper--sm"><button type="button" data-dec="${esc(key)}" aria-label="Quitar uno">−</button><span>${q}</span><button type="button" data-inc="${esc(key)}" aria-label="Agregar uno">+</button></div></div>
+        <div class="line__end"><b>${isNum(p.price) ? money(p.price * q) : "Consultar"}</b><button type="button" class="link" data-del="${esc(key)}">Eliminar</button></div></li>`;
+    }).join("");
+  }
+  function renderBadges() {
+    const n = units();
+    $("#cartCount").textContent = n;
+    $("#fabCount").textContent = n;
+  }
+  function renderAll(deferBadge) {
+    renderBox(); renderLines();
+    const empty = units() === 0;
+    $("#cartEmpty").hidden = !empty;
+    $("#checkout").hidden = empty;
+    $("#drawerFoot").hidden = empty;
+    const t = totals();
+    $("#total").innerHTML = t.pending ? `${money(t.sum)}<small>+ ítems por consultar</small>` : money(t.sum);
+    $("#fabTotal").textContent = t.pending ? `${money(t.sum)} +` : money(t.sum);
+    $("#fab").hidden = empty;
+    // carousel helper line + box cards
+    const size = boxSize(), n = boxCount();
+    $("#boxLine").innerHTML = size ? `Tu caja: <b>${n} de ${size}</b> · <a href="#cajas">cambiar tamaño</a>` : `Primero puedes <a href="#cajas">elegir el tamaño de tu caja</a>, o empezar a agregar.`;
+    boxRow.querySelectorAll(".box").forEach((el) => {
+      const on = +el.dataset.size === size;
+      el.classList.toggle("is-chosen", on);
+      el.querySelector("[data-box]").textContent = on ? "Caja elegida" : `Elegir caja de ${el.dataset.size}`;
+    });
+    if (!deferBadge) renderBadges();
+  }
+
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-inc],[data-dec],[data-del],[data-close],[data-add-flavor],[data-binc],[data-bdec],[data-size],[data-boxdel]");
+    if (!t) return;
+    const d = t.dataset;
+    if (d.addFlavor) {
+      const sel = grid.querySelector(`[data-flavor-for="${d.addFlavor}"]`), k = keyOf(d.addFlavor, sel ? sel.value : "");
+      setQty(k, (cart[k] || 0) + 1, t);
+    } else if (d.inc) setQty(d.inc, (cart[d.inc] || 0) + 1, t.closest(".card") ? t : null);
+    else if (d.dec) setQty(d.dec, (cart[d.dec] || 0) - 1);
+    else if (d.del) setQty(d.del, 0);
+    else if (d.binc) {
+      if (boxCount() >= MAX_BOX) { toast(`La caja más grande es de ${MAX_BOX}.`); return; }
+      box.items[d.binc] = (box.items[d.binc] || 0) + 1;
+      if (box.size && box.size < boxCount()) box.size = fitSize(boxCount());
+      save(); renderAll();
+    } else if (d.bdec) {
+      box.items[d.bdec] = (box.items[d.bdec] || 0) - 1;
+      if (box.items[d.bdec] <= 0) delete box.items[d.bdec];
+      save(); renderAll();
+    } else if (d.size) { box.size = +d.size; save(); renderAll(); }
+    else if (t.hasAttribute("data-boxdel")) { box = { size: null, items: {} }; save(); renderAll(); }
+    else if (t.hasAttribute("data-close")) closeCart();
+  });
+
+  let lastFocus = null;
+  function openCart() {
+    lastFocus = document.activeElement;
+    $("#toast").classList.remove("is-on");
+    overlay.hidden = false;
+    requestAnimationFrame(() => { drawer.classList.add("is-open"); overlay.classList.add("is-on"); });
+    drawer.setAttribute("aria-hidden", "false");
+    document.body.classList.add("lock");
+    drawer.focus();
+  }
+  function closeCart() {
+    if (!drawer.classList.contains("is-open")) return;
+    drawer.classList.remove("is-open"); overlay.classList.remove("is-on");
+    drawer.setAttribute("aria-hidden", "true"); document.body.classList.remove("lock");
+    setTimeout(() => { overlay.hidden = true; }, 320);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $("#cartOpen").addEventListener("click", openCart);
+  $("#fab").addEventListener("click", openCart);
+  $("#cartClose").addEventListener("click", closeCart);
+  overlay.addEventListener("click", closeCart);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCart(); });
+
+  /* ---------------- checkout → WhatsApp ---------------- */
+  const form = $("#checkout");
+  form.addEventListener("change", (e) => {
+    if (e.target.name !== "mode") return;
+    const del = e.target.value === "Delivery";
+    $("#addressField").hidden = !del; $("#deliveryHint").hidden = !del;
+  });
+  try { $("#custName").value = localStorage.getItem("cromchis-name") || ""; } catch (_) {}
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const err = $("#formError"), data = new FormData(form);
+    const name = (data.get("name") || "").trim(), mode = data.get("mode"), address = (data.get("address") || "").trim(), note = (data.get("note") || "").trim();
+    if (!units()) { toast("Elige al menos una caja, un sabor o un producto primero 🍪"); return; }
+    if (!name) { err.textContent = "Escribe tu nombre para el pedido."; $("#custName").focus(); return; }
+    if (mode === "Delivery" && !address) { err.textContent = "Indica la dirección de entrega."; $("#custAddress").focus(); return; }
+    if (!/^\d{8,15}$/.test(WHATSAPP_NUMBER)) { err.textContent = "Falta configurar el número de WhatsApp de la tienda."; return; }
+    err.textContent = "";
+    try { localStorage.setItem("cromchis-name", name); } catch (_) {}
+
+    const lines = [];
+    if (boxActive()) {
+      const size = boxSize(), n = boxCount();
+      lines.push(`• 1x Caja de ${size} Cromchis (${priceLabel(boxPrice())})`);
+      Object.entries(box.items).forEach(([fid, q]) => lines.push(`   – ${q}x ${flavorById[fid].name}`));
+      if (n < size) lines.push(`   – Faltan ${size - n} por elegir: ¿me recomiendan?`);
+    }
+    Object.entries(cart).forEach(([k, q]) => {
+      const { id, flavor } = parseKey(k), p = byId[id];
+      lines.push(`• ${q}x ${p.name}${flavor ? ` (${flavor})` : ""} (${isNum(p.price) ? money(p.price * q) : "Consultar"})`);
+    });
+    const msg = [
+      "¡Hola, Cromchis! 🍪 Quiero hacer este pedido:", "", ...lines, "",
+      `*Entrega:* ${mode === "Delivery" ? "Delivery" : "Pick Up"}`,
+      mode === "Delivery" ? `*Dirección:* ${address}` : null,
+      `*Nombre:* ${name}`,
+      note ? `*Nota:* ${note}` : null, "",
+      `*Total:* ${totalText()}`, "",
+      "¿Me confirman disponibilidad? ¡Gracias!",
+    ].filter((l) => l !== null).join("\n");
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    const fb = $("#waFallback"); fb.href = url;
+    let w = null;
+    try { w = window.open(url, "_blank"); } catch (_) { w = null; }
+    fb.hidden = !!w; // si el navegador bloquea la ventana, queda un enlace para tocar
+  });
+
+  /* ---------------- open / closed (hora de Venezuela) ---------------- */
+  const fmtH = (h) => `${((h + 11) % 12) + 1}:00 ${h < 12 ? "AM" : "PM"}`;
+  function nowInCaracas() {
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+    const get = (t) => parts.find((p) => p.type === t).value;
+    return { day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday")), h: (+get("hour") % 24) + +get("minute") / 60 };
+  }
+  function updateStatus() {
+    const { day, h } = nowInCaracas(), s = SCHEDULE[day], open = !!s && h >= s[0] && h < s[1];
+    let text;
+    if (open) text = `Abierto ahora · hasta las ${fmtH(s[1])}`;
+    else {
+      let label = "";
+      if (s && h < s[0]) label = `hoy a las ${fmtH(s[0])}`;
+      else for (let i = 1; i <= 7; i++) {
+        const d = (day + i) % 7;
+        if (SCHEDULE[d]) { label = `${i === 1 ? "mañana" : ["el domingo", "el lunes", "el martes", "el miércoles", "el jueves", "el viernes", "el sábado"][d]} a las ${fmtH(SCHEDULE[d][0])}`; break; }
+      }
+      text = `Cerrado · abrimos ${label}`;
+    }
+    const st = $("#openStatus"); st.classList.toggle("is-open", open); st.querySelector("span:last-child").textContent = text;
+    $("#hoursNow").textContent = open ? text : `${text}. Igual puedes dejarnos tu pedido por WhatsApp.`;
+    document.querySelectorAll("#hoursList li").forEach((li) => li.classList.toggle("is-today", li.dataset.days.split(",").includes(String(day))));
+  }
+  updateStatus(); setInterval(updateStatus, 60000);
+
+  /* ---------------- nav active pill + reveal ---------------- */
+  const pills = [...document.querySelectorAll(".pill")];
+  const secIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      pills.forEach((p) => {
+        const on = p.getAttribute("href") === "#" + en.target.id;
+        p.classList.toggle("is-active", on);
+        if (on && p.parentElement.scrollWidth > p.parentElement.clientWidth) p.parentElement.scrollTo({ left: p.offsetLeft - 16, behavior: "smooth" });
+      });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  ["sabores", "cajas", "menu", "horarios", "ubicacion"].forEach((id) => { const el = document.getElementById(id); if (el) secIO.observe(el); });
+  const revIO = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); revIO.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => revIO.observe(el));
+
+  const vid = document.querySelector(".hero__plate video");
+  if (vid) { const play = () => vid.play().catch(() => {}); play(); document.addEventListener("touchstart", play, { once: true, passive: true }); if (reduceMotion) vid.pause(); }
+
+  $("#year").textContent = new Date().getFullYear();
+  show(0, true);
+  renderGrid();
+  renderAll();
+  }
+  </script>
   <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
