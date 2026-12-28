@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#F7DCE8" />
   <meta property="og:title" content="Cromchis · Tu sitio dulce y crujiente" />
   <meta property="og:description" content="Si cruje, es Cromchis. Galletas y brownies horneados al momento en Valencia." />
-  <meta property="og:image" content="https://octavio669.github.io/cromchis-web/assets/img/logo-choco-512.png" />
+  <meta property="og:image" content="https://octavio669.github.io/cromchis-web/assets/img/logo-512.png" />
   <meta property="og:url" content="https://octavio669.github.io/cromchis-web/" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/png" href="assets/img/favicon-choco.png" />
-  <link rel="apple-touch-icon" href="assets/img/favicon-choco.png" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,600..900,0..100;1,9..144,600..900,0..100&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -478,7 +478,7 @@
   <!-- ================= NAVBAR ================= -->
   <header class="nav" id="nav">
     <a href="#top" class="nav__brand" aria-label="Cromchis, inicio">
-      <img src="assets/img/logo-choco.png" alt="" width="42" height="42" />
+      <img src="assets/img/logo.png" alt="" width="42" height="42" />
       <span>Cromchis</span>
     </a>
     <nav class="nav__links" aria-label="Secciones">
@@ -505,7 +505,7 @@
               <source src="assets/video/scene-03.mp4" type="video/mp4" />
             </video>
           </div>
-          <img class="hero__char" src="personaje-1.png" alt="Personaje de Cromchis" width="640" height="524" />
+          <img class="hero__char" src="personaje-1.png" onerror="this.remove()" alt="Personaje de Cromchis" width="640" height="524" />
           <div class="hero__badge" aria-hidden="true">Horneado al momento</div>
         </div>
         <div class="hero__text reveal">
@@ -614,7 +614,7 @@
       <div class="statement__inner">
         <div class="statement__pic reveal">
           <img class="photo" src="assets/img/brookie.jpg" alt="Brookie Cromchis partido a la mitad con chocolate derretido" loading="lazy" />
-          <img class="sticker" src="assets/img/alerta-adictivo.png" alt="Alerta: Cromchis es altamente adictivo" loading="lazy" />
+          <img class="sticker" src="assets/img/alerta-adictivo.png" onerror="this.remove()" alt="Alerta: Cromchis es altamente adictivo" loading="lazy" />
         </div>
         <div class="reveal">
           <h2>Si cruje, <em>es Cromchis.</em></h2>
@@ -671,7 +671,7 @@
   <!-- ================= FOOTER ================= -->
   <footer class="footer">
     <div class="footer__brand">
-      <img src="personaje-1.png" alt="Personaje de Cromchis" width="640" height="524" loading="lazy" />
+      <img src="personaje-1.png" alt="Personaje de Cromchis" width="640" height="524" loading="lazy" onerror="this.onerror=null;this.src='assets/img/logo.png';this.style.width='64px'" />
       <div>
         <strong>Cromchis</strong>
         <p>Tu sitio dulce y crujiente</p>
@@ -697,7 +697,7 @@
       <div id="boxBlock"></div>
       <ul class="cart-list" id="cartList"></ul>
       <div class="cart-empty" id="cartEmpty">
-        <img src="personaje-1.png" alt="" width="640" height="524" />
+        <img src="personaje-1.png" alt="" width="640" height="524" onerror="this.onerror=null;this.src='assets/img/logo.png';this.style.width='96px'" />
         <p><strong>Tu pedido está vacío</strong><br />Elige una caja y tus sabores favoritos para empezar.</p>
         <a href="#cajas" class="btn btn--choco" data-close>Arma tu caja</a>
       </div>
@@ -1062,7 +1062,7 @@
   function cardHTML(p) {
     const hasFlavors = Array.isArray(p.flavors) && p.flavors.length > 0;
     const qty = qtyOf(p.id);
-    const media = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" />` : `<img src="assets/img/logo-choco.png" alt="" />`;
+    const media = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" />` : `<img src="assets/img/logo.png" alt="" />`;
     const action = !p.available ? `<button class="add" disabled>Agotado</button>`
       : hasFlavors
         ? `<label class="flavor"><span class="sr">Sabor de ${esc(p.name)}</span><select data-flavor-for="${p.id}">${p.flavors.map((f) => `<option>${esc(f)}</option>`).join("")}</select></label>
@@ -1120,7 +1120,7 @@
   function renderLines() {
     listEl.innerHTML = Object.entries(cart).map(([key, q]) => {
       const { id, flavor } = parseKey(key), p = byId[id];
-      return `<li class="line"><div class="line__img"><img src="${esc(p.img || "assets/img/logo-choco.png")}" alt="" /></div>
+      return `<li class="line"><div class="line__img"><img src="${esc(p.img || "assets/img/logo.png")}" alt="" /></div>
         <div class="line__info"><strong>${esc(p.name)}</strong>${flavor ? `<em class="line__flavor">${esc(flavor)}</em>` : ""}<small>${priceLabel(p.price)} c/u</small>
           <div class="stepper stepper--sm"><button type="button" data-dec="${esc(key)}" aria-label="Quitar uno">−</button><span>${q}</span><button type="button" data-inc="${esc(key)}" aria-label="Agregar uno">+</button></div></div>
         <div class="line__end"><b>${isNum(p.price) ? money(p.price * q) : "Consultar"}</b><button type="button" class="link" data-del="${esc(key)}">Eliminar</button></div></li>`;
