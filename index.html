@@ -654,7 +654,7 @@
             </div>
           </div>
           <div class="table__item table__box">
-            <img class="cutout" src="assets/img/caja-6.png" alt="Caja rosada abierta con 6 Cromchis" width="718" height="760" onerror="this.closest('.table__box').remove()" />
+            <img src="assets/img/caja-6.png" alt="Caja rosada abierta con 6 Cromchis" width="712" height="760" onerror="this.closest('.table__box').remove()" />
           </div>
         </div>
       </div>
@@ -903,10 +903,10 @@
   ];
   const COOKIE_NOTE = "Crujiente por fuera, suave por dentro";
 
-  // Cajas para armar. Precio pendiente → "Consultar"
+  // Cajas para armar. Precio pendiente → "Consultar". "clean: true" = foto ya recortada sin fondo (PNG transparente)
   const BOXES = [
     { size: 4,  price: "Consultar", text: "Para ti y alguien especial.", tone: "#EDB3CB", img: "assets/img/caja-4.png", w: 581, h: 760 },
-    { size: 6,  price: "Consultar", text: "La favorita para compartir en casa.", tone: "#DFAA80", img: "assets/img/caja-6.png", w: 718, h: 760 },
+    { size: 6,  price: "Consultar", text: "La favorita para compartir en casa.", tone: "#DFAA80", img: "assets/img/caja-6.png", w: 712, h: 760, clean: true },
     { size: 12, price: "Consultar", text: "Para la oficina, la familia o regalar.", tone: "#C9998A", img: "assets/img/caja-12.png", w: 720, h: 730 },
   ];
 
@@ -1096,7 +1096,7 @@
       <span class="box__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       <div class="box__art">
         <span class="box__num" aria-hidden="true">${b.size}</span>
-        <img class="box__photo cutout" src="${b.img}" alt="Caja rosada abierta con ${b.size} Cromchis de distintos sabores" width="${b.w}" height="${b.h}" draggable="false" onerror="this.onerror=null;this.classList.remove('cutout');this.src='assets/img/hero-cookies.png'" />
+        <img class="box__photo${b.clean ? "" : " cutout"}" src="${b.img}" alt="Caja rosada abierta con ${b.size} Cromchis de distintos sabores" width="${b.w}" height="${b.h}" draggable="false" onerror="this.onerror=null;this.classList.remove('cutout');this.src='assets/img/hero-cookies.png'" />
       </div>
       <h3>Caja de ${b.size} Cromchis</h3>
       <p>${esc(b.text)}</p>
