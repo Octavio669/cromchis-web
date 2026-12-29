@@ -164,9 +164,7 @@
     .scene.is-live canvas { opacity: 1; }
     .scene.is-live img { opacity: 0; }
     .scene--pour { -webkit-mask-image: linear-gradient(transparent 0, #000 16%); mask-image: linear-gradient(transparent 0, #000 16%); }
-    .table__cookie .scene--split { position: absolute; left: -8%; bottom: 2%; width: 116%; opacity: 0; }
-    .table__cookie.is-split .scene--pour { opacity: 0; }
-    .table__cookie.is-split .scene--split { opacity: 1; }
+
     /* fotos con fondo beige: si no se puede recortar en el navegador, al menos se funde sobre el blanco */
     .cutout.no-cut { mix-blend-mode: multiply; }
 
@@ -612,8 +610,42 @@
       .table { margin: 30px -16px 0; height: clamp(220px, 64vw, 380px); overflow: hidden; }
       .table__arc { left: -10%; right: -10%; height: 58%; }
       .table__cookie { left: 6%; width: 40%; bottom: 14%; }
-      .table__cookie .scene--split { left: -4%; width: 108%; }
       .table__box { right: 6%; width: 42%; bottom: 9%; }
+    }
+
+    /* ---------- título de dos colores (como la referencia) ---------- */
+    .hero h1 { font-size: clamp(2.5rem, 13.6vw, 7.2rem); line-height: .95; }
+    .hero h1 span + span { color: #B84D7A; }
+    @media (min-width: 768px) { .hero h1 { font-size: clamp(4.6rem, 8.6vw, 7.2rem); } }
+
+    /* ---------- inicio: triángulo galleta con chocolate · galleta partida · caja de 6 ---------- */
+    .table { height: clamp(320px, 96vw, 460px); }
+    .table__arc { height: 54%; }
+    .table__item { z-index: 2; }
+    .table__split { z-index: 1; left: 50%; bottom: 57%; width: 48%; transform: translateX(-50%); }
+    .table__split::before { bottom: -2%; opacity: .6; }
+    .table__cookie { left: 3%; bottom: 8%; width: 41%; }
+    .table__box { right: 3%; bottom: 5%; width: 44%; }
+    @media (min-width: 700px) {
+      .table { height: 560px; }
+      .table__split { width: 310px; bottom: 60%; }
+      .table__cookie { left: calc(50% - 330px); width: 260px; bottom: 9%; }
+      .table__box { right: calc(50% - 330px); width: 280px; bottom: 6%; }
+    }
+    @media (min-width: 900px) {
+      .table { height: 580px; margin-top: 0; }
+      .table__split { width: 340px; bottom: 61%; }
+      .table__cookie { left: calc(50% - 380px); width: 280px; bottom: 9%; }
+      .table__box { right: calc(50% - 380px); width: 300px; bottom: 5%; }
+    }
+
+    /* ---------- portada en teléfono: todo el conjunto centrado verticalmente ---------- */
+    @media (max-width: 767px) {
+      .intro { padding-top: calc(var(--nav-h) + var(--safe-t) + 14px); padding-bottom: calc(14px + var(--safe-b)); }
+      .intro__title { margin-top: auto; }
+      .intro__base { flex: none; margin: clamp(56px, 15vw, 84px) 0 auto; }
+      .intro__cookies { margin: 0 auto; max-height: none; }
+      .intro__char { bottom: 66%; right: 4%; }
     }
   </style>
 </head>
@@ -683,14 +715,17 @@
         </div>
         <div class="table">
           <div class="table__arc" aria-hidden="true"></div>
-          <div class="table__item table__cookie" id="heroCookie">
-            <!-- cada escena: foto fija (siempre visible si el video no puede reproducirse) + video sin fondo dibujado en <canvas> -->
-            <div class="scene scene--pour" data-video="assets/video/galleta-chocolate-alpha.mp4">
-              <img src="assets/img/galleta-chocolate.png" alt="Galleta Cromchis recibiendo chocolate caliente por arriba" width="520" height="558" />
+          <!-- composición en triángulo: arriba al centro la galleta partida, abajo la galleta con chocolate y la caja de 6.
+               cada escena: foto fija (visible si el video no puede reproducirse) + video sin fondo dibujado en <canvas> -->
+          <div class="table__item table__split">
+            <div class="scene scene--split" data-video="assets/video/galleta-partida-alpha.mp4">
+              <img src="assets/img/galleta-partida.png" alt="Cromchis partida a la mitad botando chocolate derretido" width="640" height="396" />
               <canvas aria-hidden="true"></canvas>
             </div>
-            <div class="scene scene--split" data-video="assets/video/galleta-partida-alpha.mp4">
-              <img src="assets/img/galleta-partida.png" alt="Cromchis partida a la mitad botando chocolate derretido" width="640" height="396" loading="lazy" />
+          </div>
+          <div class="table__item table__cookie">
+            <div class="scene scene--pour" data-video="assets/video/galleta-chocolate-alpha.mp4">
+              <img src="assets/img/galleta-chocolate.png" alt="Galleta Cromchis recibiendo chocolate caliente por arriba" width="520" height="558" />
               <canvas aria-hidden="true"></canvas>
             </div>
           </div>
@@ -1442,7 +1477,7 @@
 
   /* ---------------- galleta del inicio: videos sin fondo ----------------
      Cada MP4 trae arriba el color y abajo la máscara (blanco = galleta). WebGL los junta en un <canvas> transparente.
-     Se alternan: chocolate cayendo → galleta partiéndose, cada 8 s. */
+     Las dos se reproducen a la vez (solo mientras el inicio está en pantalla). */
   function alphaVideo(scene) {
     const canvas = scene.querySelector("canvas");
     const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
@@ -1486,24 +1521,20 @@
     };
   }
   {
-    const cookie = $("#heroCookie");
-    if (cookie && !reduceMotion) {
-      const [pour, split] = [...cookie.querySelectorAll(".scene")].map(alphaVideo);
-      if (pour && split) {
-        let visible = true, timer = 0;
-        const current = () => (cookie.classList.contains("is-split") ? split : pour);
-        const sync = () => { [pour, split].forEach((p) => (p === current() && visible ? p.play() : p.pause())); };
-        const start = () => {
-          sync();
-          timer = setInterval(() => { cookie.classList.toggle("is-split"); sync(); }, 8000);
-          new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(cookie);
-          document.addEventListener("visibilitychange", () => { visible = !document.hidden; sync(); });
-        };
-        const wait = setInterval(() => { // espera a que termine la portada para no frenar su animación
-          if (document.getElementById("intro")) return;
-          clearInterval(wait); start();
-        }, 250);
-      }
+    const table = $(".table");
+    if (table && !reduceMotion) {
+      const players = [...table.querySelectorAll(".scene")].map(alphaVideo).filter(Boolean);
+      let onScreen = true;
+      const sync = () => players.forEach((p) => (onScreen && !document.hidden ? p.play() : p.pause()));
+      const start = () => {
+        sync();
+        new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(table);
+        document.addEventListener("visibilitychange", sync);
+      };
+      const wait = setInterval(() => { // espera a que termine la portada para no frenar su animación
+        if (document.getElementById("intro")) return;
+        clearInterval(wait); start();
+      }, 250);
     }
   }
 
