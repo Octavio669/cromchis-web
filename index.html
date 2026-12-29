@@ -653,31 +653,21 @@
     .boxfx__bg { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 50%, rgba(251, 217, 232, .97) 30%, rgba(214, 160, 184, .96)); }
     .boxfx { display: flex; align-items: center; justify-content: center; padding: 0 16px; }
     .boxfx__box { position: relative; opacity: 0; will-change: transform, opacity; }
-    /* caja vacía vista desde arriba, con la tapa abierta atrás y un hueco por galleta */
-    .cbox { width: min(84vw, calc(var(--cols) * 124px + 48px)); }
-    .cbox__lid {
-      position: relative; height: calc(var(--rows) * 22px + 34px); margin: 0 4% -2px; border-radius: 22px 22px 6px 6px;
-      background: linear-gradient(180deg, #FDE6EF, #F7CEE0); border: 1.5px solid rgba(90, 49, 34, .14); border-bottom: 0;
-      transform: perspective(520px) rotateX(42deg); transform-origin: 50% 100%; display: grid; place-items: center;
-    }
-    .cbox__lid span { font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-weight: 900; font-size: 1.45rem; color: #5A3122; letter-spacing: -.01em; }
-    .cbox__base {
-      position: relative; padding: 11px; border-radius: 22px; background: #FBD9E8;
-      border: 1.5px solid rgba(90, 49, 34, .16); box-shadow: 0 26px 34px -18px rgba(90, 49, 34, .5), inset 0 2px 0 rgba(255, 255, 255, .7);
-    }
+    /* caja vacía real (foto) y, encima de su fondo interior, un hueco por galleta */
+    .cbox { width: min(90vw, 420px); aspect-ratio: 779 / 756; }
+    .cbox__photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .cbox__tray {
-      display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 8px; padding: 10px; border-radius: 15px;
-      background: #F4C3D8; box-shadow: inset 0 6px 14px -6px rgba(90, 49, 34, .35);
+      position: absolute; left: 16.4%; top: 35.9%; width: 59.4%; height: 49.6%; padding: 2.5%; box-sizing: border-box;
+      display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-template-rows: repeat(var(--rows), 1fr); gap: 2%;
     }
-    .cbox__slot {
-      position: relative; aspect-ratio: 1; border-radius: 50%;
-      background: radial-gradient(circle, #FFF7FA 0 52%, #FBE3EC 53% 62%, #F7D3E2 63%);
-      box-shadow: inset 0 3px 7px rgba(90, 49, 34, .16);
+    .cbox__slot { position: relative; min-width: 0; min-height: 0; }
+    .cbox__slot img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: rotate(var(--r, 0deg)) scale(1.28);
+      filter: drop-shadow(0 5px 5px rgba(90, 49, 34, .32)) drop-shadow(0 1px 1px rgba(90, 49, 34, .25));
     }
-    .cbox__slot img { position: absolute; left: 3%; top: 3%; width: 94%; height: 94%; object-fit: contain; transform: rotate(var(--r, 0deg)); filter: drop-shadow(0 4px 4px rgba(74, 37, 27, .3)); }
     .boxfx__cookie { position: absolute; left: 0; top: 0; z-index: 2; object-fit: contain; will-change: transform; filter: drop-shadow(0 10px 10px rgba(74, 37, 27, .35)); }
     .boxfx__count {
-      position: absolute; left: 50%; bottom: -20px; z-index: 3; transform: translate(-50%, 0); opacity: 0; padding: 8px 18px; border-radius: 999px;
+      position: absolute; left: 50%; bottom: -6px; z-index: 3; transform: translate(-50%, 0); opacity: 0; padding: 8px 18px; border-radius: 999px;
       background: #5A3122; color: #fff; font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-weight: 900; font-size: 1.35rem; letter-spacing: .02em;
       box-shadow: 0 10px 20px -10px rgba(90, 49, 34, .6); white-space: nowrap;
     }
@@ -1253,6 +1243,8 @@
 
   /* ---------------- "vuelo a la caja": la galleta cae dentro de la caja y la caja va a "Tu pedido" ---------------- */
   const GRID = { 4: [2, 2], 6: [3, 2], 12: [4, 3] }; // columnas × filas de cada caja
+  const BOX_EMPTY_IMG = "assets/img/caja-vacia-animacion.png";
+  new Image().src = BOX_EMPTY_IMG; // precarga para que aparezca al instante
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const run = (el, kf, o) => el.animate(kf, { fill: "forwards", ...o }).finished.catch(() => {});
   async function boxFlight(art, inBox, size, done) {
@@ -1271,8 +1263,8 @@
     document.body.appendChild(bg);
     document.documentElement.classList.add("boxfx-on");
     fx.innerHTML = `<div class="boxfx__box cbox" style="--cols:${cols};--rows:${rows}">
-      <div class="cbox__lid"><span>Cromchis</span></div>
-      <div class="cbox__base"><div class="cbox__tray">${slotsHTML}</div></div>
+      <img class="cbox__photo" src="${BOX_EMPTY_IMG}" alt="" width="779" height="756" />
+      <div class="cbox__tray">${slotsHTML}</div>
       <span class="boxfx__count">${label}</span></div>`;
     document.body.appendChild(fx);
     const boxEl = fx.firstElementChild, count = boxEl.querySelector(".boxfx__count");
@@ -1291,7 +1283,7 @@
       const fr = art.getBoundingClientRect(), br = boxEl.getBoundingClientRect();
       const size = Math.min(Math.max(fr.width, 120), 240);
       const sr = slot.getBoundingClientRect();
-      const end = sr.width * .94; // tamaño final: justo el hueco
+      const end = Math.min(sr.width, sr.height) * 1.28; // tamaño final: igual que las galletas ya guardadas
       const x0 = fr.left + fr.width / 2;
       const y0 = Math.min(Math.max(fr.top + fr.height / 2, size * .35), innerHeight - size * .35); // si la galleta quedó fuera de la pantalla, sale desde el borde
       const x2 = sr.left + sr.width / 2, y2 = sr.top + sr.height / 2;
