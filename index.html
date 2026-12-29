@@ -244,14 +244,13 @@
     .slide.is-hidden { --x: 150%; --r: 160deg; --s: .35; opacity: 0; z-index: 0; }
     .counter { position: absolute; right: 4px; top: 0; z-index: 4; font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-weight: 700; font-size: 1.05rem; color: var(--cocoa); letter-spacing: .02em; }
     .counter b { color: var(--choco); font-size: 1.5rem; }
-    .arrows { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; justify-content: space-between; pointer-events: none; }
-    .arrow {
-      pointer-events: auto; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center;
-      box-shadow: 0 8px 18px -10px rgba(74, 37, 27, .5); transition: background-color .2s ease, transform .2s var(--ease);
+    .tap-hint {
+      position: absolute; left: 50%; bottom: 6px; z-index: 4; transform: translateX(-50%); margin: 0; padding: 7px 14px; border-radius: 999px; white-space: nowrap;
+      background: rgba(255, 255, 255, .92); box-shadow: 0 6px 16px -10px rgba(74, 37, 27, .5); color: var(--cocoa); font-size: .8rem; font-weight: 700;
+      transition: opacity .4s ease, transform .4s var(--ease); pointer-events: none;
     }
-    .arrow:hover { background: var(--choco); color: var(--cream); }
-    .arrow:active { transform: scale(.92); }
-    .arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .tap-hint.is-off { opacity: 0; transform: translate(-50%, 8px); }
+    .slide.is-active { cursor: pointer; }
     .dots { display: flex; justify-content: center; gap: 8px; }
     .dots button { width: 10px; height: 10px; padding: 0; border-radius: 999px; border: 0; background: var(--pink-deep); transition: width .4s var(--ease), background-color .3s ease; }
     .dots button[aria-current="true"] { width: 30px; background: var(--choco); }
@@ -647,6 +646,24 @@
       .intro__cookies { margin: 0 auto; max-height: none; }
       .intro__char { bottom: 66%; right: 4%; }
     }
+
+    /* ---------- "vuelo a la caja" ---------- */
+    .boxfx { position: fixed; inset: 0; z-index: 92; pointer-events: none; }
+    html.boxfx-on .nav { z-index: 91; }
+    .boxfx__bg { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 50%, rgba(251, 217, 232, .97) 30%, rgba(214, 160, 184, .96)); }
+    .boxfx__box {
+      position: absolute; left: 50%; top: 50%; width: min(66vw, 320px); margin: calc(min(66vw, 320px) * -.534) 0 0 calc(min(66vw, 320px) * -.5);
+      aspect-ratio: 712 / 760; opacity: 0; will-change: transform, opacity;
+    }
+    .boxfx__box > img:first-child { display: block; width: 100%; height: 100%; filter: drop-shadow(0 22px 24px rgba(90, 49, 34, .35)); }
+    .boxfx__cookie { position: absolute; left: 0; top: 0; z-index: 2; object-fit: contain; will-change: transform; filter: drop-shadow(0 10px 10px rgba(74, 37, 27, .35)); }
+    .boxfx__cookie.is-in { z-index: 1; }
+    .boxfx__count {
+      position: absolute; left: 50%; bottom: -14px; z-index: 3; transform: translate(-50%, 0); opacity: 0; padding: 8px 18px; border-radius: 999px;
+      background: #5A3122; color: #fff; font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-weight: 900; font-size: 1.35rem; letter-spacing: .02em;
+      box-shadow: 0 10px 20px -10px rgba(90, 49, 34, .6); white-space: nowrap;
+    }
+    .boxfx__crumb { position: absolute; z-index: 3; border-radius: 40% 55% 45% 60%; }
   </style>
 </head>
 <body>
@@ -770,10 +787,7 @@
         <div class="stage" id="stage">
           <p class="counter" aria-live="polite"><b id="cIdx">01</b> / <span id="cTot">04</span></p>
           <div id="slides"></div>
-          <div class="arrows">
-            <button class="arrow" type="button" id="prevBtn" aria-label="Sabor anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <button class="arrow" type="button" id="nextBtn" aria-label="Siguiente sabor"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-          </div>
+          <p class="tap-hint" id="tapHint" aria-hidden="true">Toca la galleta para elegirla</p>
         </div>
         <div class="info" id="info">
           <h3 id="fName"></h3>
@@ -1126,10 +1140,14 @@
     $("#fDesc").textContent = `${f.desc} ${COOKIE_NOTE}.`;
     if (!first) { info.classList.remove("swap"); void info.offsetWidth; info.classList.add("swap"); }
   }
-  $("#prevBtn").addEventListener("click", () => show(cur - 1));
-  $("#nextBtn").addEventListener("click", () => show(cur + 1));
   dotsEl.addEventListener("click", (e) => { const d = e.target.closest("[data-dot]"); if (d) show(+d.dataset.dot); });
-  slidesEl.addEventListener("click", (e) => { const s = e.target.closest(".slide.is-next"); if (s) show(cur + 1); });
+  slidesEl.addEventListener("click", (e) => {
+    const s = e.target.closest(".slide");
+    if (!s) return;
+    if (s.classList.contains("is-next")) show(cur + 1);
+    else if (s.classList.contains("is-active") && !reduceMotion) // pequeño "¡elegida!" al tocarla
+      s.querySelector("img").animate([{ transform: "scale(1)" }, { transform: "scale(1.07)" }, { transform: "scale(1)" }], { duration: 380, easing: "ease-out" });
+  });
   $("#sabores").addEventListener("keydown", (e) => {
     if (e.target.matches("input,textarea,select")) return;
     if (e.key === "ArrowRight") { show(cur + 1); e.preventDefault(); }
@@ -1160,12 +1178,13 @@
       else if (timer) { clearInterval(timer); timer = 0; }
     };
     const counter = $(".counter");
-    const stop = () => { enabled = false; sync(); counter.setAttribute("aria-live", "polite"); };
+    const stop = () => { enabled = false; sync(); counter.setAttribute("aria-live", "polite"); $("#tapHint").classList.add("is-off"); };
+    if (!enabled) $("#tapHint").classList.add("is-off");
     if (enabled) counter.setAttribute("aria-live", "off"); // no anunciar cada giro automático
     new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }, { threshold: .35 }).observe($("#stage"));
     document.addEventListener("visibilitychange", sync);
     const wait = setInterval(() => { if (!document.getElementById("intro")) { clearInterval(wait); sync(); } }, 300);
-    const STOPPERS = "#stage, #prevBtn, #nextBtn, #dots, #addFlavor";
+    const STOPPERS = "#stage, #dots, #addFlavor";
     ["pointerdown", "click"].forEach((ev) => sec.addEventListener(ev, (e) => { if (e.target.closest(STOPPERS)) stop(); }, true));
     sec.addEventListener("keydown", (e) => { if (/^Arrow|^Enter$|^ $/.test(e.key)) stop(); }, true);
     // con mouse (computadora): pausa mientras el cursor está sobre el carrusel
@@ -1174,6 +1193,7 @@
     area.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hovering = false; sync(); } });
   }
 
+  let boxFxBusy = false;
   function addFlavor() {
     const f = FLAVORS[cur];
     const n = boxCount();
@@ -1185,11 +1205,110 @@
     save();
     const after = boxSize();
     renderAll(true);
-    flyTo(art, art.outerHTML, () => { renderBadges(); });
-    if (before && after > before) toast(`Pasamos tu pedido a la caja de ${after} 🍪`);
-    else if (!box.size && n === 0) toast(`${f.name} a tu caja. ¡Sigue eligiendo!`);
-    else if (boxCount() === after) toast(`¡Caja de ${after} completa! 🎉`);
-    else toast(`${f.name} agregada · ${boxCount()} de ${after}`);
+    const note = () => {
+      if (before && after > before) toast(`Pasamos tu pedido a la caja de ${after} 🍪`);
+      else if (boxCount() === after) toast(`¡Caja de ${after} completa! 🎉`);
+    };
+    if (reduceMotion || boxFxBusy) { // sin animación larga: vuelo corto directo al pedido
+      flyTo(art, art.outerHTML, () => { renderBadges(); });
+      if (reduceMotion) toast(`${f.name} agregada · ${boxCount()} de ${after}`); else note();
+      return;
+    }
+    boxFlight(art, `${boxCount()} / ${after}`, () => { renderBadges(); note(); });
+  }
+
+  /* ---------------- "vuelo a la caja": la galleta cae dentro de la caja y la caja va a "Tu pedido" ---------------- */
+  const BOX_FX_IMG = "assets/img/caja-6.png";
+  new Image().src = BOX_FX_IMG; // precarga para que aparezca al instante
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const run = (el, kf, o) => el.animate(kf, { fill: "forwards", ...o }).finished.catch(() => {});
+  async function boxFlight(art, label, done) {
+    boxFxBusy = true;
+    const fx = document.createElement("div");
+    fx.className = "boxfx";
+    fx.setAttribute("aria-hidden", "true");
+    const bg = document.createElement("div"); // fondo aparte, para que el encabezado con "Tu pedido" quede visible encima
+    bg.className = "boxfx__bg";
+    document.body.appendChild(bg);
+    document.documentElement.classList.add("boxfx-on");
+    fx.innerHTML = `<div class="boxfx__box"><img src="${BOX_FX_IMG}" alt="" width="712" height="760" /><span class="boxfx__count">${label}</span></div>`;
+    document.body.appendChild(fx);
+    const boxEl = fx.firstElementChild, count = boxEl.querySelector(".boxfx__count");
+    const cartBtn = $("#cartOpen");
+    try {
+      // 1 · fondo suave + caja que aparece con rebote
+      run(bg, [{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: "ease-out" });
+      await run(boxEl, [
+        { transform: "scale(.35)", opacity: 0 },
+        { transform: "scale(1.08)", opacity: 1, offset: .7 },
+        { transform: "scale(1)", opacity: 1 }
+      ], { duration: 460, easing: "cubic-bezier(.34,1.3,.64,1)" });
+
+      // 2 · la galleta vuela en curva y cae dentro de la caja
+      const fr = art.getBoundingClientRect(), br = boxEl.getBoundingClientRect();
+      const size = Math.min(Math.max(fr.width, 120), 240);
+      const end = br.width * .34; // tamaño final, como una galleta más de la caja
+      const x0 = fr.left + fr.width / 2;
+      const y0 = Math.min(Math.max(fr.top + fr.height / 2, size * .35), innerHeight - size * .35); // si la galleta quedó fuera de la pantalla, sale desde el borde
+      const x2 = br.left + br.width * .5, y2 = br.top + br.height * .6;
+      const cx = (x0 + x2) / 2, cy = Math.min(y0, y2) - Math.max(110, br.height * .45);
+      const ck = document.createElement("img");
+      ck.className = "boxfx__cookie"; ck.src = art.currentSrc || art.src; ck.alt = "";
+      ck.style.cssText = `width:${size}px;height:${size}px`;
+      fx.appendChild(ck);
+      art.style.visibility = "hidden"; // la galleta "sale" del carrusel
+      const frames = [];
+      for (let i = 0; i <= 24; i++) {
+        const u = i / 24, t = 1 - (1 - u) ** 2.2; // sale rápido y se frena al caer
+        const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t ** 2 * x2;
+        const y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t ** 2 * y2;
+        const s = 1 - (1 - end / size) * t;
+        frames.push({ transform: `translate3d(${(x - size / 2).toFixed(1)}px, ${(y - size / 2).toFixed(1)}px, 0) rotate(${(300 * t).toFixed(0)}deg) scale(${s.toFixed(3)})` });
+      }
+      await run(ck, frames, { duration: 720, easing: "linear" });
+      // la galleta pasa a ser parte de la caja (viaja con ella al pedido)
+      ck.getAnimations().forEach((a) => a.cancel());
+      ck.style.cssText = `left:${50 - 17}%;top:${60 - 17 * br.width / br.height}%;width:34%;height:auto;transform:rotate(300deg)`;
+      ck.className = "boxfx__cookie is-in";
+      boxEl.insertBefore(ck, count);
+      art.style.visibility = "";
+      art.animate([{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "scale(1)" }], { duration: 500, easing: "ease-out" });
+
+      // 3 · rebote de confirmación + contador "1 / 6" + migas
+      run(boxEl, [{ transform: "scale(1)" }, { transform: "scale(.93, 1.04)" }, { transform: "scale(1.05, .97)" }, { transform: "scale(1)" }], { duration: 420, easing: "ease-out" });
+      run(count, [{ transform: "translate(-50%, 10px) scale(.6)", opacity: 0 }, { transform: "translate(-50%, 0) scale(1.12)", opacity: 1, offset: .65 }, { transform: "translate(-50%, 0) scale(1)", opacity: 1 }], { duration: 420, easing: "ease-out" });
+      const COLORS = ["#F3A9C6", "#B84D7A", "#8A5236", "#5A3122", "#F7CEE0"];
+      for (let i = 0; i < 14; i++) {
+        const m = document.createElement("i");
+        m.className = "boxfx__crumb";
+        const a = -Math.PI * (.1 + .8 * (i / 13)) + (Math.random() - .5) * .3, d = 60 + Math.random() * 70, sz = 5 + Math.random() * 6;
+        m.style.cssText = `left:50%;top:58%;width:${sz}px;height:${sz}px;background:${COLORS[i % COLORS.length]}`;
+        boxEl.appendChild(m);
+        run(m, [
+          { transform: "translate(-50%, -50%) scale(.4)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${(Math.cos(a) * d).toFixed(0)}px), calc(-50% + ${(Math.sin(a) * d).toFixed(0)}px)) scale(1)`, opacity: 1, offset: .6 },
+          { transform: `translate(calc(-50% + ${(Math.cos(a) * d * 1.15).toFixed(0)}px), calc(-50% + ${(Math.sin(a) * d + 40).toFixed(0)}px)) scale(.6)`, opacity: 0 }
+        ], { duration: 750, easing: "cubic-bezier(.2,.7,.3,1)" });
+      }
+      await wait(800);
+
+      // 4 · la caja se va hacia "Tu pedido" y suma el +1
+      const tg = cartBtn.getBoundingClientRect(), b2 = boxEl.getBoundingClientRect();
+      const dx = tg.left + tg.width / 2 - (b2.left + b2.width / 2), dy = tg.top + tg.height / 2 - (b2.top + b2.height / 2);
+      run(bg, [{ opacity: 1 }, { opacity: 0 }], { duration: 520, easing: "ease-in" });
+      await run(boxEl, [
+        { transform: "translate(0, 0) scale(1)", opacity: 1 },
+        { transform: `translate(${(dx * .25).toFixed(0)}px, ${(dy * .1 + 18).toFixed(0)}px) scale(.8)`, opacity: 1, offset: .25 },
+        { transform: `translate(${dx.toFixed(0)}px, ${dy.toFixed(0)}px) scale(.08)`, opacity: .2 }
+      ], { duration: 560, easing: "cubic-bezier(.55,0,.75,.4)" });
+    } finally {
+      fx.remove(); bg.remove();
+      art.style.visibility = "";
+      document.documentElement.classList.remove("boxfx-on");
+      boxFxBusy = false;
+      done();
+      pop(cartBtn);
+    }
   }
   $("#addFlavor").addEventListener("click", addFlavor);
 
@@ -1297,8 +1416,8 @@
         <div class="line__end"><b>${isNum(p.price) ? money(p.price * q) : "Consultar"}</b><button type="button" class="link" data-del="${esc(key)}">Eliminar</button></div></li>`;
     }).join("");
   }
-  function renderBadges() {
-    const n = units();
+  function renderBadges() { // cada galleta de la caja suma 1 en "Tu pedido"
+    const n = Object.values(cart).reduce((a, b) => a + b, 0) + (boxCount() || (box.size ? 1 : 0));
     $("#cartCount").textContent = n;
     $("#fabCount").textContent = n;
   }
