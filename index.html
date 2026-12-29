@@ -1146,6 +1146,34 @@
     stage.addEventListener("pointercancel", () => { sx = null; });
   }
 
+  /* ---------------- giro automático del carrusel ----------------
+     Avanza solo cada AUTO_MS mientras "Elige tus sabores" está en pantalla.
+     En cuanto el cliente toca la galleta, desliza, usa las flechas, los puntos o "Agregar a mi caja",
+     se detiene y se queda en la galleta elegida (no vuelve a girar solo). */
+  const AUTO_MS = 1500;
+  {
+    const sec = $("#sabores");
+    let enabled = !reduceMotion, timer = 0, onScreen = false, hovering = false;
+    const canRun = () => enabled && onScreen && !hovering && !document.hidden && !document.getElementById("intro");
+    const sync = () => {
+      if (canRun()) { if (!timer) timer = setInterval(() => { if (canRun()) show(cur + 1); }, AUTO_MS); }
+      else if (timer) { clearInterval(timer); timer = 0; }
+    };
+    const counter = $(".counter");
+    const stop = () => { enabled = false; sync(); counter.setAttribute("aria-live", "polite"); };
+    if (enabled) counter.setAttribute("aria-live", "off"); // no anunciar cada giro automático
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }, { threshold: .35 }).observe($("#stage"));
+    document.addEventListener("visibilitychange", sync);
+    const wait = setInterval(() => { if (!document.getElementById("intro")) { clearInterval(wait); sync(); } }, 300);
+    const STOPPERS = "#stage, #prevBtn, #nextBtn, #dots, #addFlavor";
+    ["pointerdown", "click"].forEach((ev) => sec.addEventListener(ev, (e) => { if (e.target.closest(STOPPERS)) stop(); }, true));
+    sec.addEventListener("keydown", (e) => { if (/^Arrow|^Enter$|^ $/.test(e.key)) stop(); }, true);
+    // con mouse (computadora): pausa mientras el cursor está sobre el carrusel
+    const area = $("#stage").parentElement;
+    area.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovering = true; sync(); } });
+    area.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hovering = false; sync(); } });
+  }
+
   function addFlavor() {
     const f = FLAVORS[cur];
     const n = boxCount();
