@@ -651,15 +651,33 @@
     .boxfx { position: fixed; inset: 0; z-index: 92; pointer-events: none; }
     html.boxfx-on .nav { z-index: 91; }
     .boxfx__bg { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 50%, rgba(251, 217, 232, .97) 30%, rgba(214, 160, 184, .96)); }
-    .boxfx__box {
-      position: absolute; left: 50%; top: 50%; width: min(66vw, 320px); margin: calc(min(66vw, 320px) * -.534) 0 0 calc(min(66vw, 320px) * -.5);
-      aspect-ratio: 712 / 760; opacity: 0; will-change: transform, opacity;
+    .boxfx { display: flex; align-items: center; justify-content: center; padding: 0 16px; }
+    .boxfx__box { position: relative; opacity: 0; will-change: transform, opacity; }
+    /* caja vacía vista desde arriba, con la tapa abierta atrás y un hueco por galleta */
+    .cbox { width: min(84vw, calc(var(--cols) * 124px + 48px)); }
+    .cbox__lid {
+      position: relative; height: calc(var(--rows) * 22px + 34px); margin: 0 4% -2px; border-radius: 22px 22px 6px 6px;
+      background: linear-gradient(180deg, #FDE6EF, #F7CEE0); border: 1.5px solid rgba(90, 49, 34, .14); border-bottom: 0;
+      transform: perspective(520px) rotateX(42deg); transform-origin: 50% 100%; display: grid; place-items: center;
     }
-    .boxfx__box > img:first-child { display: block; width: 100%; height: 100%; filter: drop-shadow(0 22px 24px rgba(90, 49, 34, .35)); }
+    .cbox__lid span { font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-weight: 900; font-size: 1.45rem; color: #5A3122; letter-spacing: -.01em; }
+    .cbox__base {
+      position: relative; padding: 11px; border-radius: 22px; background: #FBD9E8;
+      border: 1.5px solid rgba(90, 49, 34, .16); box-shadow: 0 26px 34px -18px rgba(90, 49, 34, .5), inset 0 2px 0 rgba(255, 255, 255, .7);
+    }
+    .cbox__tray {
+      display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 8px; padding: 10px; border-radius: 15px;
+      background: #F4C3D8; box-shadow: inset 0 6px 14px -6px rgba(90, 49, 34, .35);
+    }
+    .cbox__slot {
+      position: relative; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, #FFF7FA 0 52%, #FBE3EC 53% 62%, #F7D3E2 63%);
+      box-shadow: inset 0 3px 7px rgba(90, 49, 34, .16);
+    }
+    .cbox__slot img { position: absolute; left: 3%; top: 3%; width: 94%; height: 94%; object-fit: contain; transform: rotate(var(--r, 0deg)); filter: drop-shadow(0 4px 4px rgba(74, 37, 27, .3)); }
     .boxfx__cookie { position: absolute; left: 0; top: 0; z-index: 2; object-fit: contain; will-change: transform; filter: drop-shadow(0 10px 10px rgba(74, 37, 27, .35)); }
-    .boxfx__cookie.is-in { z-index: 1; }
     .boxfx__count {
-      position: absolute; left: 50%; bottom: -14px; z-index: 3; transform: translate(-50%, 0); opacity: 0; padding: 8px 18px; border-radius: 999px;
+      position: absolute; left: 50%; bottom: -20px; z-index: 3; transform: translate(-50%, 0); opacity: 0; padding: 8px 18px; border-radius: 999px;
       background: #5A3122; color: #fff; font-family: var(--font-head); font-variation-settings: "SOFT" 100; font-weight: 900; font-size: 1.35rem; letter-spacing: .02em;
       box-shadow: 0 10px 20px -10px rgba(90, 49, 34, .6); white-space: nowrap;
     }
@@ -1169,6 +1187,7 @@
      En cuanto el cliente toca la galleta, desliza, usa las flechas, los puntos o "Agregar a mi caja",
      se detiene y se queda en la galleta elegida (no vuelve a girar solo). */
   const AUTO_MS = 1500;
+  let resumeAuto = () => {};
   {
     const sec = $("#sabores");
     let enabled = !reduceMotion, timer = 0, onScreen = false, hovering = false;
@@ -1180,6 +1199,12 @@
     const counter = $(".counter");
     const stop = () => { enabled = false; sync(); counter.setAttribute("aria-live", "polite"); $("#tapHint").classList.add("is-off"); };
     if (!enabled) $("#tapHint").classList.add("is-off");
+    const startOn = enabled;
+    resumeAuto = () => { // después de agregar una galleta, el carrusel vuelve a girar solo
+      if (!startOn || enabled) return;
+      enabled = true; counter.setAttribute("aria-live", "off"); $("#tapHint").classList.remove("is-off");
+      sync();
+    };
     if (enabled) counter.setAttribute("aria-live", "off"); // no anunciar cada giro automático
     new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }, { threshold: .35 }).observe($("#stage"));
     document.addEventListener("visibilitychange", sync);
@@ -1194,12 +1219,21 @@
   }
 
   let boxFxBusy = false;
+  // orden en que el cliente fue metiendo las galletas (para dibujarlas en cada hueco de la caja)
+  function boxOrder() {
+    const left = { ...box.items }, out = [];
+    (box.seq || []).forEach((id) => { if (left[id] > 0) { out.push(id); left[id]--; } });
+    Object.entries(left).forEach(([id, q]) => { for (; q > 0; q--) out.push(id); });
+    return out;
+  }
   function addFlavor() {
     const f = FLAVORS[cur];
     const n = boxCount();
-    if (n >= MAX_BOX) { toast(`Tu caja de ${MAX_BOX} está llena. Para más, escríbenos por WhatsApp.`); return; }
+    if (n >= MAX_BOX) { toast(`Tu caja de ${MAX_BOX} está llena. Para más, escríbenos por WhatsApp.`); resumeAuto(); return; }
     const before = boxSize();
     const art = slides[cur].querySelector("img");
+    const inBox = boxOrder();
+    box.seq = inBox.concat(f.id);
     box.items[f.id] = (box.items[f.id] || 0) + 1;
     if (box.size && box.size < boxCount()) box.size = fitSize(boxCount());
     save();
@@ -1210,19 +1244,24 @@
       else if (boxCount() === after) toast(`¡Caja de ${after} completa! 🎉`);
     };
     if (reduceMotion || boxFxBusy) { // sin animación larga: vuelo corto directo al pedido
-      flyTo(art, art.outerHTML, () => { renderBadges(); });
+      flyTo(art, art.outerHTML, () => { renderBadges(); resumeAuto(); });
       if (reduceMotion) toast(`${f.name} agregada · ${boxCount()} de ${after}`); else note();
       return;
     }
-    boxFlight(art, `${boxCount()} / ${after}`, () => { renderBadges(); note(); });
+    boxFlight(art, inBox, after, () => { renderBadges(); note(); resumeAuto(); });
   }
 
   /* ---------------- "vuelo a la caja": la galleta cae dentro de la caja y la caja va a "Tu pedido" ---------------- */
-  const BOX_FX_IMG = "assets/img/caja-6.png";
-  new Image().src = BOX_FX_IMG; // precarga para que aparezca al instante
+  const GRID = { 4: [2, 2], 6: [3, 2], 12: [4, 3] }; // columnas × filas de cada caja
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const run = (el, kf, o) => el.animate(kf, { fill: "forwards", ...o }).finished.catch(() => {});
-  async function boxFlight(art, label, done) {
+  async function boxFlight(art, inBox, size, done) {
+    const [cols, rows] = GRID[size] || [Math.ceil(Math.sqrt(size)), Math.ceil(size / Math.ceil(Math.sqrt(size)))];
+    const label = `${inBox.length + 1} / ${size}`;
+    const slotsHTML = Array.from({ length: size }, (_, k) => {
+      const fl = flavorById[inBox[k]];
+      return `<span class="cbox__slot">${fl ? `<img src="${esc(fl.img)}" alt="" width="560" height="560" style="--r:${(k * 67) % 360}deg" />` : ""}</span>`;
+    }).join("");
     boxFxBusy = true;
     const fx = document.createElement("div");
     fx.className = "boxfx";
@@ -1231,9 +1270,13 @@
     bg.className = "boxfx__bg";
     document.body.appendChild(bg);
     document.documentElement.classList.add("boxfx-on");
-    fx.innerHTML = `<div class="boxfx__box"><img src="${BOX_FX_IMG}" alt="" width="712" height="760" /><span class="boxfx__count">${label}</span></div>`;
+    fx.innerHTML = `<div class="boxfx__box cbox" style="--cols:${cols};--rows:${rows}">
+      <div class="cbox__lid"><span>Cromchis</span></div>
+      <div class="cbox__base"><div class="cbox__tray">${slotsHTML}</div></div>
+      <span class="boxfx__count">${label}</span></div>`;
     document.body.appendChild(fx);
     const boxEl = fx.firstElementChild, count = boxEl.querySelector(".boxfx__count");
+    const slot = boxEl.querySelectorAll(".cbox__slot")[inBox.length];
     const cartBtn = $("#cartOpen");
     try {
       // 1 · fondo suave + caja que aparece con rebote
@@ -1247,10 +1290,11 @@
       // 2 · la galleta vuela en curva y cae dentro de la caja
       const fr = art.getBoundingClientRect(), br = boxEl.getBoundingClientRect();
       const size = Math.min(Math.max(fr.width, 120), 240);
-      const end = br.width * .34; // tamaño final, como una galleta más de la caja
+      const sr = slot.getBoundingClientRect();
+      const end = sr.width * .94; // tamaño final: justo el hueco
       const x0 = fr.left + fr.width / 2;
       const y0 = Math.min(Math.max(fr.top + fr.height / 2, size * .35), innerHeight - size * .35); // si la galleta quedó fuera de la pantalla, sale desde el borde
-      const x2 = br.left + br.width * .5, y2 = br.top + br.height * .6;
+      const x2 = sr.left + sr.width / 2, y2 = sr.top + sr.height / 2;
       const cx = (x0 + x2) / 2, cy = Math.min(y0, y2) - Math.max(110, br.height * .45);
       const ck = document.createElement("img");
       ck.className = "boxfx__cookie"; ck.src = art.currentSrc || art.src; ck.alt = "";
@@ -1268,9 +1312,8 @@
       await run(ck, frames, { duration: 720, easing: "linear" });
       // la galleta pasa a ser parte de la caja (viaja con ella al pedido)
       ck.getAnimations().forEach((a) => a.cancel());
-      ck.style.cssText = `left:${50 - 17}%;top:${60 - 17 * br.width / br.height}%;width:34%;height:auto;transform:rotate(300deg)`;
-      ck.className = "boxfx__cookie is-in";
-      boxEl.insertBefore(ck, count);
+      ck.removeAttribute("style"); ck.className = ""; ck.style.setProperty("--r", "300deg");
+      slot.appendChild(ck); slot.classList.add("is-new");
       art.style.visibility = "";
       art.animate([{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "scale(1)" }], { duration: 500, easing: "ease-out" });
 
@@ -1282,7 +1325,7 @@
         const m = document.createElement("i");
         m.className = "boxfx__crumb";
         const a = -Math.PI * (.1 + .8 * (i / 13)) + (Math.random() - .5) * .3, d = 60 + Math.random() * 70, sz = 5 + Math.random() * 6;
-        m.style.cssText = `left:50%;top:58%;width:${sz}px;height:${sz}px;background:${COLORS[i % COLORS.length]}`;
+        m.style.cssText = `left:${(sr.left + sr.width / 2 - br.left).toFixed(0)}px;top:${(sr.top + sr.height / 2 - br.top).toFixed(0)}px;width:${sz}px;height:${sz}px;background:${COLORS[i % COLORS.length]}`;
         boxEl.appendChild(m);
         run(m, [
           { transform: "translate(-50%, -50%) scale(.4)", opacity: 1 },
